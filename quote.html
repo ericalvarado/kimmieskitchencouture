@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a quote — Kimmie's Kitchen Couture</title>
+<meta name="claude:search" content="Quote request form for a small Long Island private chef and catering kitchen. Visitors pick a service, enter date, guest count, location, allergies and menu ideas, pass a ZIP check for Nassau and Suffolk counties and a human check, then send the request by email. Warm bohemian look with numbered steps, like a boutique caterer's booking inquiry page.">
+<meta name="description" content="Tell Kimmie about your occasion and get a personal menu and quote. Private dinners, holiday feasts, meal prep and event catering in Nassau and Suffolk, Long Island.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6EEE1,#221812);--card:light-dark(#FFFAF2,#2E2219);--ink:light-dark(#3B2A20,#F3E8D8);--soft:light-dark(#5A4636,#CDB9A0);--line:light-dark(#D6C3A5,#4A382B);--jute:light-dark(#EADBC4,#3A2B20);--terra:light-dark(#9C4A2C,#E79A74);--pick:light-dark(#F3E3D3,#4A2E22);--ok:light-dark(#2E4426,#B9D7AE);--okbg:light-dark(#E6EDE0,#22301E);--bad:light-dark(#7A2412,#F2B3A0);--badbg:light-dark(#F6E4DF,#3A1F18);--sage:#6B7F5E;--indigo:#2F4A6E;--ochre:#B5762F;--apricot:#E0A96D;--dot:light-dark(#DCC9AB,#3A2B20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.hand{font:600 1.6rem/1 Caveat,cursive;color:var(--terra)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+a{color:var(--terra)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{background:var(--ink);color:var(--bg)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{font:600 24px/1 Fraunces,serif;color:var(--bg);text-decoration:none}.brand i{font-weight:400;color:var(--apricot)}
+.nav ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;align-items:center}
+.nav ul a{color:var(--bg);text-decoration:none;font-weight:500;padding:10px 0;display:inline-block}
+.nav .cta{background:var(--terra);color:#FFFAF2;border-radius:999px;padding:10px 18px}
+.nav .cta[aria-current]{outline:2px solid var(--apricot);outline-offset:2px}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kimmie's Kitchen <i>Couture</i></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Dish gallery</a></li>
+      <li><a class="cta" href="quote.html" aria-current="page">Request a quote</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<style>
+.top{background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.6px);background-size:22px 22px;padding-block:clamp(36px,6vw,64px) 0}
+.layout{display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,48px);align-items:flex-start;padding-bottom:72px}
+.intro h1{font-size:clamp(42px,6vw,64px);margin:8px 0 12px}.intro h1 i{font-weight:400;color:var(--terra)}
+.intro p{margin:0;color:var(--soft);max-width:36em}
+</style>
+<div class="top">
+<div class="wrap layout">
+
+<style>
+form{flex:999 1 600px;background:var(--card);border:1.5px solid var(--line);border-radius:32px;padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;gap:38px;box-shadow:0 30px 50px -36px rgba(40,25,15,.5)}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:16px}
+legend{display:flex;align-items:center;gap:12px;margin-bottom:18px;font:italic 500 28px Fraunces,serif;padding:0}
+legend b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#FFFAF2;font:600 24px Caveat,cursive}
+.lbl{display:block;font:600 13px/1.3 Karla,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.in{width:100%;min-height:50px;padding:12px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);font-size:16px}
+.in::placeholder{color:light-dark(#75604E,#A8937C)}
+textarea.in{min-height:104px;resize:vertical}
+.in:user-invalid{border-color:var(--bad)}
+.g2,.g3{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.svc label{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1.5px solid var(--line);border-radius:18px;background:var(--bg);cursor:pointer}
+.svc label:has(input:checked){border-color:var(--terra);background:var(--pick)}
+.svc input{margin-top:5px;accent-color:#9C4A2C;width:18px;height:18px;flex:none}
+.svc strong{display:block;font:600 20px/1.2 Fraunces,serif}
+.svc small{font-size:14px;color:var(--soft)}
+.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
+.msg{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:14px;font-weight:500;font-size:15px}
+.msg.ok{background:var(--okbg);color:var(--ok)}.msg.bad{background:var(--badbg);color:var(--bad)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg)}
+.pills label:has(input:checked){border-color:var(--terra);background:var(--pick)}
+.pills input{accent-color:#9C4A2C}
+.check{display:flex;flex-direction:column;gap:14px;padding:22px;border:2px dashed var(--line);border-radius:22px}
+.check > label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check input[type=checkbox]{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:#9C4A2C}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 34px;background:#9C4A2C;color:#FFFAF2;border:0;border-radius:999px;font-weight:600;font-size:17px;cursor:pointer;box-shadow:0 12px 22px -12px rgba(156,74,44,.8);text-decoration:none}
+.btn[disabled]{opacity:.6;cursor:progress}
+.send .hand{font-size:22px;color:var(--soft)}
+.req{color:var(--terra)}
+.done{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 0}
+.done h2{font-size:clamp(30px,4vw,40px)}
+.done p{margin:0;color:var(--soft);max-width:30em}
+</style>
+<div style="flex:999 1 600px;display:flex;flex-direction:column;gap:26px">
+  <div class="intro">
+    <div class="hand">let's plan your table</div>
+    <h1>Request a <i>quote</i></h1>
+    <p>About three minutes. Kimmie reads every request herself and will reach out with ideas and a quote. Fields marked <span class="req">*</span> are required.</p>
+  </div>
+
+  <form id="quote" action="https://api.web3forms.com/submit" method="POST" novalidate>
+    <!-- Web3Forms: paste Kimmie's access key below (free at web3forms.com, sent to the inbox that should receive requests) -->
+    <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+    <input type="hidden" name="from_name" value="Kimmie's Kitchen Couture website">
+    <input type="hidden" name="subject" id="subject" value="New quote request">
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+
+    <fieldset>
+      <legend><b style="background:#9C4A2C">1</b>The occasion</legend>
+      <div>
+        <span class="lbl" id="svc-l">Type of service <span class="req">*</span></span>
+        <div class="svc" role="radiogroup" aria-labelledby="svc-l">
+          <label><input type="radio" name="service" value="Private dinner" required><span><strong>Private dinner</strong><small>Plated courses at your home</small></span></label>
+          <label><input type="radio" name="service" value="Holiday / family feast"><span><strong>Holiday feast</strong><small>Family-style for the big days</small></span></label>
+          <label><input type="radio" name="service" value="Weekly meal prep"><span><strong>Meal prep</strong><small>Your week, ready to heat</small></span></label>
+          <label><input type="radio" name="service" value="Event catering"><span><strong>Event catering</strong><small>Showers, parties, gatherings</small></span></label>
+        </div>
+      </div>
+      <div class="g3">
+        <div><label class="lbl" for="date">Event date <span class="req">*</span></label><input class="in" id="date" name="event_date" type="date" required></div>
+        <div><label class="lbl" for="guests">Guests <span class="req">*</span></label><input class="in" id="guests" name="guests" type="number" min="1" max="500" inputmode="numeric" placeholder="e.g. 12" required></div>
+        <div><label class="lbl" for="budget">Budget</label><input class="in" id="budget" name="budget" placeholder="Per guest or total"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b style="background:#6B7F5E">2</b>Where</legend>
+      <div class="g2">
+        <div><label class="lbl" for="town">Town <span class="req">*</span></label><input class="in" id="town" name="town" placeholder="e.g. Garden City" autocomplete="address-level2" required></div>
+        <div><label class="lbl" for="zip">ZIP code <span class="req">*</span></label><input class="in" id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="5 digits" autocomplete="postal-code" required aria-describedby="zipmsg"></div>
+      </div>
+      <div id="zipmsg" aria-live="polite"><p class="hint">Kimmie serves Long Island only: Nassau and Suffolk counties.</p></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b style="background:#2F4A6E">3</b>Your table</legend>
+      <div><label class="lbl" for="allergies">Allergies &amp; dietary needs</label><textarea class="in" id="allergies" name="allergies" placeholder="Nut allergy, vegetarian guests, no shellfish…"></textarea></div>
+      <div><label class="lbl" for="ideas">The menu you're dreaming of</label><textarea class="in" id="ideas" name="menu_ideas" placeholder="Dishes from the gallery, a cuisine, a vibe: a cozy shepherd's pie night, a plated anniversary dinner…"></textarea>
+        <p class="hint">Saw something you loved? <a href="gallery.html">Browse her dishes</a> and name them here.</p></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b style="background:#B5762F">4</b>How to reach you</legend>
+      <div><label class="lbl" for="name">Full name <span class="req">*</span></label><input class="in" id="name" name="name" autocomplete="name" required></div>
+      <div class="g2">
+        <div><label class="lbl" for="email">Email <span class="req">*</span></label><input class="in" id="email" name="email" type="email" autocomplete="email" required></div>
+        <div><label class="lbl" for="phone">Phone</label><input class="in" id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div>
+        <span class="lbl" id="pref-l">Best way to reach you</span>
+        <div class="pills" role="radiogroup" aria-labelledby="pref-l">
+          <label><input type="radio" name="contact_preference" value="Email" checked> Email</label>
+          <label><input type="radio" name="contact_preference" value="Phone call"> Phone call</label>
+          <label><input type="radio" name="contact_preference" value="Text"> Text</label>
+        </div>
+      </div>
+      <div><label class="lbl" for="heard">How did you hear about Kimmie?</label><input class="in" id="heard" name="heard_about" placeholder="Friend, Instagram, a past event…"></div>
+    </fieldset>
+
+    <div class="check">
+      <label><input type="checkbox" id="li" name="long_island_confirmed" value="Yes" required><span>I confirm my event is on <strong>Long Island (Nassau or Suffolk County)</strong>. <span class="req">*</span></span></label>
+      <div class="h-captcha" data-captcha="true"></div>
+    </div>
+
+    <div id="err" aria-live="assertive"></div>
+
+    <div class="send">
+      <button class="btn" type="submit" id="go">Send my request
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <span class="hand">Kimmie replies personally ♡ Submitting doesn't reserve your date.</span>
+    </div>
+  </form>
+
+  <div class="done" id="done" hidden style="background:var(--card);border:1.5px solid var(--line);border-radius:32px;padding:48px 24px">
+    <div class="hand">thank you</div>
+    <h2>Your request is on its way to Kimmie</h2>
+    <p>She'll reach out personally to talk through your menu and send a quote. While you wait, take a look at what she's cooked before.</p>
+    <a class="btn" href="gallery.html">Browse her dishes</a>
+  </div>
+</div>
+
+<style>
+.side{flex:1 1 300px;display:flex;flex-direction:column;gap:24px}
+.arch{border-radius:200px 200px 28px 28px;overflow:hidden;border:6px solid var(--card);box-shadow:0 18px 30px -18px rgba(40,25,15,.55);aspect-ratio:3/4}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.how{background:var(--jute);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.how h2{font:italic 500 26px Fraunces,serif}
+.how div{display:flex;gap:14px;align-items:flex-start}
+.how b{font:600 40px/.8 Caveat,cursive;color:var(--terra);width:26px;flex:none}
+.how p{margin:0}
+.li{display:flex;gap:12px;padding:20px;border-radius:22px;background:var(--ink);color:light-dark(#F6EEE1,#F3E8D8)}
+.li p{margin:0;font-size:15px}
+</style>
+<aside class="side">
+  <div class="arch"><img src="images/dishes/thumbs/shepherds-pie.webp" alt="Six of Kimmie's shepherd's pies topped with cheese, crispy onions and herbs" width="540" height="720"></div>
+  <div class="how">
+    <h2>What happens next</h2>
+    <div><b>1</b><p>Your request goes straight to Kimmie's inbox.</p></div>
+    <div><b>2</b><p>She reaches out the way you prefer to shape your menu.</p></div>
+    <div><b>3</b><p>You get a personal quote. Nothing is booked until you say yes.</p></div>
+  </div>
+  <div class="li">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E0A96D" stroke-width="1.8" style="flex:none"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    <p><strong>Long Island only.</strong> Kimmie serves Nassau and Suffolk counties, and can't take requests from outside Long Island.</p>
+  </div>
+</aside>
+
+</div>
+</div>
+
+<style>
+footer{background:var(--ink);color:light-dark(#D9C4A5,#CDB9A0)}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+footer .b2{font:600 26px Fraunces,serif;color:light-dark(#F6EEE1,#F3E8D8)}footer .b2 i{font-weight:400;color:var(--apricot)}
+footer a{color:inherit}
+</style>
+<footer><div class="wrap"><span class="b2">Kimmie's Kitchen <i>Couture</i></span><span><a href="index.html">Home</a> · <a href="gallery.html">Dish gallery</a> · Nassau &amp; Suffolk, Long Island</span></div></footer>
+
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const form=$('quote'), zip=$('zip'), zipmsg=$('zipmsg'), err=$('err'), go=$('go');
+
+// Long Island (Nassau + Suffolk) ZIPs: 110xx, 115xx, 117xx, 118xx, 119xx, except Queens ZIPs 11004 and 11005.
+const isLI=z=>/^\d{5}$/.test(z)&&!['11004','11005'].includes(z)&&['110','115','117','118','119'].includes(z.slice(0,3));
+const say=(el,kind,text)=>{el.innerHTML='';if(!text)return;const p=document.createElement('div');p.className='msg '+kind;p.textContent=text;el.append(p)};
+
+// Earliest date: today (local)
+{const d=new Date(),p=n=>String(n).padStart(2,'0');$('date').min=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
+
+// Coming from a dish in the gallery: quote.html?dish=Name
+{const dish=new URLSearchParams(location.search).get('dish');if(dish)$('ideas').value=`I'd love to include: ${dish.slice(0,120)}`}
+
+zip.addEventListener('input',()=>{
+  zip.value=zip.value.replace(/\D/g,'').slice(0,5);
+  if(zip.value.length<5){zipmsg.innerHTML='<p class="hint">Kimmie serves Long Island only: Nassau and Suffolk counties.</p>';zip.setCustomValidity('');return}
+  if(isLI(zip.value)){say(zipmsg,'ok',`Wonderful, ${zip.value} is inside our Long Island service area.`);zip.setCustomValidity('')}
+  else{say(zipmsg,'bad',`Sorry, ${zip.value} looks outside Nassau and Suffolk. Kimmie's Kitchen Couture serves Long Island only, so we can't take this request.`);zip.setCustomValidity('Outside Long Island')}
+});
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault(); say(err,'',null);
+  if(zip.value.length===5&&!isLI(zip.value)){say(err,'bad','This ZIP code is outside our Long Island service area.');zip.focus();return}
+  if(!form.checkValidity()){
+    const bad=form.querySelector(':invalid');
+    say(err,'bad',bad&&bad.name==='long_island_confirmed'?'Please confirm your event is on Long Island.':'Please fill in the required fields marked *.');
+    bad&&bad.focus();return}
+  const cap=form.querySelector('textarea[name=h-captcha-response]');
+  if(cap&&!cap.value){say(err,'bad','Please complete the human check.');return}
+  if(form.access_key.value.startsWith('YOUR_')){say(err,'bad','This form is not connected to an inbox yet. Please check back soon.');return}
+  const svc=form.querySelector('input[name=service]:checked').value;
+  $('subject').value=`New quote request: ${svc}, ${$('guests').value} guests, ${$('date').value} (${$('town').value})`;
+  go.disabled=true; go.firstChild.textContent='Sending… ';
+  try{
+    const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.success!==false){form.hidden=true;$('done').hidden=false;$('done').scrollIntoView({behavior:'smooth',block:'start'})}
+    else throw new Error(j.message||'Something went wrong');
+  }catch(x){say(err,'bad','Your request could not be sent. Please try again in a moment.');window.hcaptcha?.reset?.()}
+  finally{go.disabled=false;go.firstChild.textContent='Send my request '}
+});
+}
+</script>
+</body>
+</html>

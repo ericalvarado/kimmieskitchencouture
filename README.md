@@ -13,7 +13,21 @@ Static site, hosted on Hostinger (auto-deployed from this repo's `main` branch).
 | `index.html` | Homepage — services, featured dishes, sample menu, how it works |
 | `quote.html` | Quote request form — Web3Forms email to Kimmie, hCaptcha, Long Island ZIP check. Needs the access key pasted in (search YOUR_WEB3FORMS_ACCESS_KEY) |
 
-## Editing the dish gallery
+## Admin page (`admin.html`)
+
+Sign in to edit dishes (replace / rotate / crop photos to the site's 4:5 frame, title, subtitle, category, add, delete, reorder), pick one of 6 font combinations and 3 color palettes, and change the recovery email or password.
+
+Backed by Supabase (free tier). One-time setup:
+1. Create a Supabase project.
+2. Authentication → Users → Add user → `ericalvarado@gmail.com`, set a password, tick **Auto Confirm User**.
+3. SQL Editor → paste `supabase/setup.sql` → Run (tables, security rules, photo storage, the 42 starting dishes).
+4. Authentication → Sign In / Providers → turn **off** "Allow new users to sign up".
+5. Authentication → URL Configuration → Site URL `https://ericalvarado.github.io/kimmieskitchencouture/` and add `https://ericalvarado.github.io/kimmieskitchencouture/admin.html` as a Redirect URL (add the Hostinger domain later too).
+6. Paste the project URL and the publishable/anon key into `config.js`.
+
+Until `config.js` is filled in, the site uses the built-in dish list and `admin.html#demo` shows a read-only preview.
+
+## Editing the dish gallery (without the admin)
 
 - Dish names, notes and categories live in the `DISHES` list near the bottom of `gallery.html`.
 - Photos: full size in `images/dishes/`, grid thumbnails in `images/dishes/thumbs/` (same file name in both).

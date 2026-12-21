@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Kimmie's Kitchen Couture</title>
+<meta name="claude:search" content="Password-protected admin page for a small catering website. The owner signs in, edits dish photos (replace, rotate, crop to a consistent frame), corrects titles, subtitles and categories, adds or removes dishes, reorders them, and picks the site's font combination and color palette, with password recovery by email. Like a simple content manager or CMS dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Karla:wght@400;500;600&family=Caveat:wght@600&family=Yeseva+One&family=Nunito+Sans:wght@400;600&family=Sacramento&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&family=Kalam:wght@700&family=Josefin+Sans:wght@400;700&family=Lora:ital@0;1&family=Satisfy&family=Playfair+Display:wght@600&family=Source+Sans+3:wght@400;600&family=Dancing+Script:wght@600&family=Cormorant+Garamond:wght@600&family=Work+Sans:wght@400;500&family=Parisienne&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6EEE1,#221812);--card:light-dark(#FFFAF2,#2E2219);--ink:light-dark(#3B2A20,#F3E8D8);--soft:light-dark(#5A4636,#CDB9A0);--line:light-dark(#E2D3BB,#4A382B);--jute:light-dark(#EADBC4,#3A2B20);--terra:light-dark(#9C4A2C,#E79A74);--pick:light-dark(#F3E3D3,#4A2E22);--accent:#9C4A2C;--deep:#3B2A20;--cream:#F6EEE1;--hi:#E0A96D;--fh:Fraunces,Georgia,serif;--fhw:600;--fb:Karla,system-ui,sans-serif;--fs:Caveat,cursive;--fsw:600;--fss:1;--ok:light-dark(#2E4426,#B9D7AE);--okbg:light-dark(#E6EDE0,#22301E);--bad:light-dark(#7A2412,#F2B3A0);--badbg:light-dark(#F6E4DF,#3A1F18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--terra)}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(14px,3vw,28px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid transparent;background:var(--accent);color:#FFFAF2;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.ib{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:inline-grid;place-items:center}
+.in{width:100%;min-height:46px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-size:16px}
+.lbl{display:block;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.msg{padding:10px 14px;border-radius:12px;font-weight:500;font-size:15px}
+.msg.ok{background:var(--okbg);color:var(--ok)}.msg.bad{background:var(--badbg);color:var(--bad)}
+.hand{font:var(--fsw) calc(1.5rem * var(--fss))/1 var(--fs);color:var(--terra)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="config.js"></script>
+<script src="theme.js"></script>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:var(--cream)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding-block:12px}
+.brand{font:var(--fhw) 21px/1 var(--fh);color:var(--cream);text-decoration:none}.brand i{font-weight:400;color:var(--hi)}
+.brand small{font:500 13px var(--fb);opacity:.8;margin-left:8px}
+.top nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.top nav button,.top nav a{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--cream);cursor:pointer;font-weight:500;text-decoration:none;display:inline-flex;align-items:center}
+.top nav [aria-selected=true]{background:var(--accent)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kimmie's Kitchen <i>Couture</i><small>Admin</small></a>
+    <nav id="tabs" hidden aria-label="Admin sections">
+      <button type="button" data-tab="dishes" aria-selected="true">Dishes</button>
+      <button type="button" data-tab="look" aria-selected="false">Look &amp; feel</button>
+      <button type="button" data-tab="account" aria-selected="false">Account</button>
+      <a href="gallery.html" target="_blank" rel="noopener">View site ↗</a>
+      <button type="button" id="signout">Sign out</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.center{min-height:70vh;display:grid;place-items:center;padding:40px 16px}
+.panel{width:min(100%,440px);background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.panel h1{font-size:32px}
+.panel p{margin:0;color:var(--soft)}
+.linkbtn{background:none;border:0;padding:0;color:var(--terra);text-decoration:underline;cursor:pointer;font-weight:500;justify-self:start;align-self:flex-start;min-height:32px}
+.setup ol{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--soft)}
+.setup code{background:var(--jute);padding:1px 6px;border-radius:6px;font-size:14px}
+</style>
+
+<section class="center" id="v-setup" hidden>
+  <div class="panel setup" style="width:min(100%,620px)">
+    <div class="hand">almost there</div>
+    <h1>Connect the admin to Supabase</h1>
+    <p>This page needs the site's Supabase project before anyone can sign in.</p>
+    <ol>
+      <li>In Supabase, create a user for <code>ericalvarado@gmail.com</code> (Authentication → Users → Add user, tick Auto Confirm).</li>
+      <li>Run <code>supabase/setup.sql</code> from this repo in the SQL Editor.</li>
+      <li>Paste the project URL and publishable/anon key into <code>config.js</code>.</li>
+      <li>Under Authentication → URL Configuration, add this page's address as a Redirect URL.</li>
+    </ol>
+    <a class="btn ghost" href="#demo" id="demoLink">Preview the admin with sample data</a>
+  </div>
+</section>
+
+<section class="center" id="v-login" hidden>
+  <form class="panel" id="loginForm">
+    <div class="hand">welcome back</div>
+    <h1>Sign in</h1>
+    <div><label class="lbl" for="le">Email</label><input class="in" id="le" type="email" autocomplete="username" required></div>
+    <div><label class="lbl" for="lp">Password</label><input class="in" id="lp" type="password" autocomplete="current-password" required></div>
+    <div id="loginMsg" aria-live="polite"></div>
+    <button class="btn" type="submit" id="loginBtn">Sign in</button>
+    <button class="linkbtn" type="button" id="forgot">Forgot password?</button>
+  </form>
+</section>
+
+<section class="center" id="v-reset" hidden>
+  <form class="panel" id="resetForm">
+    <div class="hand">fresh start</div>
+    <h1>Set a new password</h1>
+    <div><label class="lbl" for="rp1">New password</label><input class="in" id="rp1" type="password" minlength="8" autocomplete="new-password" required></div>
+    <div><label class="lbl" for="rp2">Type it again</label><input class="in" id="rp2" type="password" minlength="8" autocomplete="new-password" required></div>
+    <div id="resetMsg" aria-live="polite"></div>
+    <button class="btn" type="submit">Save new password</button>
+  </form>
+</section>
+
+<style>
+main.app{padding-block:28px 64px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.bar h1{font-size:clamp(28px,3.4vw,38px)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools .in{width:auto;min-width:180px}
+.demo{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px}
+.d{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px}
+.d img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 14px 14px;display:block;background:var(--jute)}
+.d h3{font-size:18px;margin:2px 4px 0}
+.d p{margin:0 4px;color:var(--soft);font-size:14px;line-height:1.35}
+.d .cat{margin:0 4px;font-size:13px;font-weight:600;color:var(--terra)}
+.d .row{display:flex;gap:6px;margin-top:auto;padding:0 2px}
+.d .row .btn{flex:1;min-height:40px;padding:0 10px}
+.d .row .ib{min-width:40px;min-height:40px}
+</style>
+<main class="wrap app" id="v-app" hidden>
+  <div id="demoNote" class="msg bad demo" hidden>Preview mode with sample data. Nothing you change here is saved. Connect Supabase to edit for real.</div>
+
+  <section id="t-dishes">
+    <div class="bar">
+      <h1>Dishes <span id="dcount" style="font-family:var(--fb);font-size:18px;color:var(--soft)"></span></h1>
+      <div class="tools">
+        <label style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" for="q">Search dishes</label>
+        <input class="in" id="q" type="search" placeholder="Search dishes">
+        <label style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" for="fc">Category</label>
+        <select class="in" id="fc"></select>
+        <button class="btn" type="button" id="add">+ Add a dish</button>
+      </div>
+    </div>
+    <p style="margin:-8px 0 18px;color:var(--soft)">Every photo is shown in the same arched 4:5 frame on the site. Use <strong>Edit</strong> to replace, rotate or reframe a photo. The arrows set the order; the first six appear on the homepage.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+<style>
+.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.opt[aria-pressed=true]{border-color:var(--terra);box-shadow:0 0 0 3px color-mix(in srgb,var(--terra) 25%,transparent)}
+.opt .nm{font-weight:600;font-size:14px;color:var(--soft)}
+.sw{display:flex;gap:6px;margin-top:6px}.sw span{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.prev{margin-top:26px;border:1.5px solid var(--line);border-radius:24px;overflow:hidden}
+.prev .pb{background:var(--deep);color:var(--cream);padding:12px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.prev .pb b{font:var(--fhw) 20px var(--fh)}.prev .pb b i{color:var(--hi);font-weight:400}
+.prev .pc{padding:24px;background:var(--bg);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;align-items:center}
+.prev .ph{font:var(--fhw) clamp(34px,4vw,48px)/1 var(--fh);margin:8px 0 12px}.prev .ph em{color:var(--terra)}
+.prev .pm{background:var(--deep);color:var(--cream);border-radius:120px 120px 18px 18px;padding:44px 18px 20px;text-align:center}
+.save{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+</style>
+  <section id="t-look" hidden>
+    <div class="bar"><h1>Look &amp; feel</h1></div>
+    <h2 style="font-size:22px;margin-bottom:12px">Font combination</h2>
+    <div class="looks" id="fonts"></div>
+    <h2 style="font-size:22px;margin:28px 0 12px">Color palette</h2>
+    <div class="looks" id="palettes"></div>
+    <div class="prev" aria-label="Preview">
+      <div class="pb"><b>Kimmie's Kitchen <i>Couture</i></b><span>Home · Menus · Dish gallery</span></div>
+      <div class="pc">
+        <div><div class="hand">made with love on Long Island</div>
+          <div class="ph">From Kimmie's <em>table</em></div>
+          <p style="margin:0 0 16px;color:var(--soft)">Soulful, from-scratch cooking for your table, from cozy family feasts to weekly meal prep.</p>
+          <span class="btn">Request a quote</span></div>
+        <div class="pm"><div class="hand" style="color:var(--hi)">a taste of a recent menu</div>
+          <div style="font:var(--fhw) 24px/1.1 var(--fh);margin:8px 0">Holiday Family Celebration</div>
+          <div style="font-size:12px;letter-spacing:.2em;opacity:.8">FIRST COURSE</div>
+          <div style="font:var(--fhw) 19px var(--fh)">French Onion Soup</div></div>
+      </div>
+    </div>
+    <div class="save"><button class="btn" type="button" id="saveLook">Save look for the whole site</button><span id="lookMsg" aria-live="polite"></span></div>
+  </section>
+
+<style>
+.acct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.acct form{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.acct h2{font-size:22px}
+.acct p{margin:0;color:var(--soft);font-size:15px}
+</style>
+  <section id="t-account" hidden>
+    <div class="bar"><h1>Account</h1></div>
+    <div class="acct">
+      <form id="emailForm">
+        <h2>Recovery email</h2>
+        <p>Sign-in and password-reset emails go here. Currently: <strong id="curEmail"></strong></p>
+        <div><label class="lbl" for="ne">New recovery email</label><input class="in" id="ne" type="email" autocomplete="email" required></div>
+        <div id="emailMsg" aria-live="polite"></div>
+        <button class="btn" type="submit">Change email</button>
+        <p>Supabase emails a confirmation link; the change takes effect once it's clicked.</p>
+      </form>
+      <form id="pwForm">
+        <h2>Password</h2>
+        <div><label class="lbl" for="np1">New password</label><input class="in" id="np1" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div><label class="lbl" for="np2">Type it again</label><input class="in" id="np2" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div id="pwMsg" aria-live="polite"></div>
+        <button class="btn" type="submit">Change password</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<style>
+dialog{border:0;padding:0;background:transparent;width:min(1060px,96vw);max-height:94vh;color:var(--ink)}
+dialog::backdrop{background:rgba(25,16,10,.75)}
+.ed{background:var(--card);border-radius:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;padding:22px;max-height:94vh;overflow:auto}
+.stage{position:relative;width:100%;max-width:400px;margin:0 auto;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#1d140f;touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage canvas{width:100%;height:100%;display:block}
+.stage .frame{position:absolute;inset:0;border-radius:200px 200px 14px 14px;box-shadow:0 0 0 400px rgba(0,0,0,.45);pointer-events:none;outline:2px dashed rgba(255,255,255,.7);outline-offset:-2px}
+.stage .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#F6EEE1;padding:24px;cursor:pointer}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:12px}
+.ctrls input[type=range]{width:160px;accent-color:var(--accent)}
+.fields{display:flex;flex-direction:column;gap:14px}
+.fields .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--badbg);color:var(--bad)}
+</style>
+<dialog id="ed" aria-labelledby="edT">
+  <div class="ed">
+    <div>
+      <div class="stage" id="stage">
+        <canvas id="cv" width="800" height="1000"></canvas>
+        <div class="frame" aria-hidden="true"></div>
+        <label class="empty" id="empty" for="file"><span><strong style="font-size:18px">Choose a photo</strong><br>JPG, PNG or WebP</span></label>
+      </div>
+      <div class="ctrls">
+        <button type="button" class="ib" id="rl" aria-label="Rotate left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 10A8 8 0 1 1 6 17"/></svg></button>
+        <button type="button" class="ib" id="rr" aria-label="Rotate right"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 4v6h-6"/><path d="M19.5 10A8 8 0 1 0 18 17"/></svg></button>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)">Zoom <input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
+        <button type="button" class="btn ghost" id="reframe" style="min-height:44px">Reset</button>
+        <label class="btn ghost" for="file" style="min-height:44px">Replace photo</label>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <p style="text-align:center;font-size:14px;color:var(--soft);margin:8px 0 0">Drag the photo to reframe it. The bright area is exactly what shows on the site.</p>
+    </div>
+    <form class="fields" id="edForm">
+      <h2 id="edT" style="font-size:26px">Edit dish</h2>
+      <div><label class="lbl" for="fn">Title</label><input class="in" id="fn" required maxlength="80"></div>
+      <div><label class="lbl" for="fs">Subtitle</label><input class="in" id="fs" maxlength="120" placeholder="Short description under the title"></div>
+      <div><label class="lbl" for="fcat">Category</label><select class="in" id="fcat"></select></div>
+      <div id="newCatBox" hidden><label class="lbl" for="fnc">New category name</label><input class="in" id="fnc" maxlength="40"></div>
+      <div id="edMsg" aria-live="polite"></div>
+      <div id="confirmDel" class="confirm" hidden><span>Delete this dish from the site?</span><button type="button" class="btn danger" id="delYes">Yes, delete</button><button type="button" class="btn ghost" id="delNo">Keep it</button></div>
+      <div class="acts">
+        <button class="btn" type="submit" id="saveDish">Save</button>
+        <button class="btn ghost" type="button" id="cancel">Cancel</button>
+        <button class="btn danger" type="button" id="del">Delete</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=(id,kind,text)=>{const el=$(id);el.innerHTML='';if(text){const d=document.createElement('div');d.className='msg '+kind;d.textContent=text;el.append(d)}};
+const views=['v-setup','v-login','v-reset','v-app'];
+const show=v=>{views.forEach(x=>$(x).hidden=x!==v);$('tabs').hidden=v!=='v-app'};
+const BASE_CATS=["Comfort Classics","Mains","Seafood","Pizza & Pasta","Brunch & Party","Sides","Desserts"];
+const BUCKET='dish-photos', OUT_W=1200, OUT_H=1500, TH_W=480, TH_H=600;
+const cfg=window.KKC_CONFIG||{};
+const DEMO=!KKC.ready && location.hash==='#demo';
+let sb=null, dishes=[], editing=null;
+
+// ---------- auth ----------
+async function start(){
+  if(DEMO){ $('demoNote').hidden=false; await loadDemo(); show('v-app'); renderAll(); return; }
+  if(!KKC.ready||!window.supabase){ show('v-setup'); return; }
+  sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey);
+  sb.auth.onAuthStateChange((ev,session)=>{
+    if(ev==='PASSWORD_RECOVERY'){ show('v-reset'); return; }
+    if(ev==='SIGNED_OUT') show('v-login');
+  });
+  if(/type=recovery/.test(location.hash)){ show('v-reset'); return; }
+  const {data:{session}}=await sb.auth.getSession();
+  session?enter(session):show('v-login');
+}
+async function enter(session){
+  const {data:isAdmin,error}=await sb.rpc('is_admin');
+  if(error||!isAdmin){ await sb.auth.signOut(); show('v-login'); say('loginMsg','bad','This account is not set up as an admin.'); return; }
+  $('curEmail').textContent=session.user.email;
+  show('v-app'); await loadDishes(); await loadLook(); renderAll();
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault(); say('loginMsg','',null); $('loginBtn').disabled=true;
+  const {data,error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});
+  $('loginBtn').disabled=false;
+  if(error){ say('loginMsg','bad','That email and password did not match.'); return; }
+  $('lp').value=''; enter(data.session);
+});
+$('forgot').addEventListener('click',async()=>{
+  const email=$('le').value.trim();
+  if(!email){ say('loginMsg','bad','Type your recovery email above, then click "Forgot password?" again.'); $('le').focus(); return; }
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  say('loginMsg',error?'bad':'ok',error?'Could not send the reset email. Try again in a minute.':`If ${email} is the recovery email, a reset link is on its way.`);
+});
+$('resetForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if($('rp1').value!==$('rp2').value){ say('resetMsg','bad','The two passwords do not match.'); return; }
+  const {error}=await sb.auth.updateUser({password:$('rp1').value});
+  if(error){ say('resetMsg','bad',error.message); return; }
+  history.replaceState(null,'',location.pathname);
+  const {data:{session}}=await sb.auth.getSession(); session?enter(session):show('v-login');
+});
+$('signout').addEventListener('click',async()=>{ if(sb) await sb.auth.signOut(); show(DEMO?'v-setup':'v-login'); });
+
+// ---------- tabs ----------
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-tab]'); if(!b) return;
+  $('tabs').querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['dishes','look','account'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.tab);
+});
+
+// ---------- dishes ----------
+async function loadDemo(){
+  const r=await fetch('dishes.json'); const d=await r.json();
+  dishes=d.map((x,i)=>({id:'demo-'+i,name:x.name,note:x.note,category:x.category,image:`images/dishes/${x.file}.webp`,thumb:`images/dishes/thumbs/${x.file}.webp`,sort:i*10}));
+}
+async function loadDishes(){
+  const {data,error}=await sb.from('dishes').select('*').order('sort').order('created_at');
+  if(error){ alertMsg('Could not load dishes: '+error.message); return; }
+  dishes=data;
+}
+const cats=()=>[...BASE_CATS,...[...new Set(dishes.map(d=>d.category))].filter(c=>!BASE_CATS.includes(c))];
+function alertMsg(t){ $('grid').innerHTML=`<div class="msg bad">${esc(t)}</div>`; }
+function renderAll(){ renderFilter(); renderGrid(); renderLooks(); }
+function renderFilter(){
+  const cur=$('fc').value||'All';
+  $('fc').innerHTML=['All',...cats()].map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
+}
+function renderGrid(){
+  const q=$('q').value.trim().toLowerCase(), c=$('fc').value||'All';
+  const list=dishes.filter(d=>(c==='All'||d.category===c)&&(!q||(d.name+' '+d.note).toLowerCase().includes(q)));
+  $('dcount').textContent=`· ${dishes.length}`;
+  $('grid').innerHTML=list.map(d=>{const i=dishes.indexOf(d);return `<article class="d">
+    <img src="${esc(d.thumb||d.image)}" alt="" loading="lazy" width="400" height="500">
+    <h3>${esc(d.name)}</h3><p>${esc(d.note)}</p><span class="cat">${esc(d.category)}</span>
+    <div class="row"><button type="button" class="btn ghost" data-edit="${i}">Edit</button>
+      <button type="button" class="ib" data-up="${i}" aria-label="Move ${esc(d.name)} earlier" ${i===0?'disabled':''}>↑</button>
+      <button type="button" class="ib" data-down="${i}" aria-label="Move ${esc(d.name)} later" ${i===dishes.length-1?'disabled':''}>↓</button></div>
+  </article>`}).join('')||'<p style="color:var(--soft)">No dishes match.</p>';
+}
+$('q').addEventListener('input',renderGrid); $('fc').addEventListener('change',renderGrid);
+$('grid').addEventListener('click',async e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.edit) return openEditor(dishes[+b.dataset.edit]);
+  const i=+(b.dataset.up??b.dataset.down), j=b.dataset.up!=null?i-1:i+1;
+  if(j<0||j>=dishes.length) return;
+  [dishes[i],dishes[j]]=[dishes[j],dishes[i]];
+  dishes.forEach((d,k)=>d.sort=k*10);
+  renderGrid();
+  if(!DEMO){ const changed=[dishes[i],dishes[j]];
+    for(const d of changed){ const {error}=await sb.from('dishes').update({sort:d.sort}).eq('id',d.id); if(error){ say('edMsg','bad',error.message); } } }
+});
+$('add').addEventListener('click',()=>openEditor(null));
+
+// ---------- photo editor ----------
+const cv=$('cv'), ctx=cv.getContext('2d');
+let P={img:null,rot:0,zoom:1,ox:0,oy:0,changed:false};
+function geom(W,H){
+  const im=P.img, odd=P.rot%2===1, rw=odd?im.naturalHeight:im.naturalWidth, rh=odd?im.naturalWidth:im.naturalHeight;
+  const s=Math.max(W/rw,H/rh)*P.zoom;
+  return {rw,rh,s,mx:Math.max(0,(rw*s-W)/2/W),my:Math.max(0,(rh*s-H)/2/H)};
+}
+function clamp(){ if(!P.img) return; const g=geom(1,1.25); P.ox=Math.max(-g.mx,Math.min(g.mx,P.ox)); P.oy=Math.max(-g.my,Math.min(g.my,P.oy)); }
+function draw(c,W,H){
+  const x=c.getContext('2d'); x.fillStyle='#1d140f'; x.fillRect(0,0,W,H);
+  if(!P.img) return;
+  const g=geom(W,H), im=P.img;
+  x.save(); x.imageSmoothingQuality='high';
+  x.translate(W/2+P.ox*W,H/2+P.oy*H); x.rotate(P.rot*Math.PI/2);
+  x.drawImage(im,-im.naturalWidth*g.s/2,-im.naturalHeight*g.s/2,im.naturalWidth*g.s,im.naturalHeight*g.s);
+  x.restore();
+}
+const redraw=()=>{ draw(cv,cv.width,cv.height); $('empty').hidden=!!P.img; };
+function loadImg(src){ return new Promise((ok,no)=>{const im=new Image(); if(/^https?:/.test(src)) im.crossOrigin='anonymous'; im.onload=()=>ok(im); im.onerror=no; im.src=src;}); }
+async function openEditor(d){
+  editing=d; say('edMsg','',null); $('confirmDel').hidden=true;
+  $('edT').textContent=d?'Edit dish':'Add a dish';
+  $('del').hidden=!d;
+  $('fn').value=d?d.name:''; $('fs').value=d?d.note:'';
+  const cs=cats(); $('fcat').innerHTML=cs.map(c=>`<option ${d&&d.category===c?'selected':''}>${esc(c)}</option>`).join('')+'<option value="__new">+ New category…</option>';
+  if(!d) $('fcat').value='Mains';
+  $('newCatBox').hidden=true; $('fnc').value='';
+  P={img:null,rot:0,zoom:1,ox:0,oy:0,changed:!d}; $('zoom').value=1; redraw();
+  $('ed').showModal();
+  if(d){ try{ P.img=await loadImg(d.image); redraw(); }catch(x){ say('edMsg','bad','Could not load this photo for editing. You can still replace it.'); } }
+}
+$('fcat').addEventListener('change',()=>{ const n=$('fcat').value==='__new'; $('newCatBox').hidden=!n; if(n) $('fnc').focus(); });
+const touch=()=>{ P.changed=true; clamp(); redraw(); };
+$('rl').addEventListener('click',()=>{ if(!P.img) return; P.rot=(P.rot+3)%4; P.ox=P.oy=0; touch(); });
+$('rr').addEventListener('click',()=>{ if(!P.img) return; P.rot=(P.rot+1)%4; P.ox=P.oy=0; touch(); });
+$('zoom').addEventListener('input',e=>{ P.zoom=+e.target.value; touch(); });
+$('reframe').addEventListener('click',()=>{ P.zoom=1; P.ox=P.oy=0; $('zoom').value=1; touch(); });
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  try{ P.img=await loadImg(URL.createObjectURL(f)); P.rot=0;P.zoom=1;P.ox=P.oy=0;$('zoom').value=1; touch(); say('edMsg','',null); }
+  catch(x){ say('edMsg','bad','This photo type cannot be opened here (iPhone HEIC on Windows, for example). Save it as JPG and try again.'); }
+});
+{ let drag=null; const st=$('stage');
+  st.addEventListener('pointerdown',e=>{ if(!P.img) return; drag={x:e.clientX,y:e.clientY,ox:P.ox,oy:P.oy}; st.setPointerCapture(e.pointerId); });
+  st.addEventListener('pointermove',e=>{ if(!drag) return; const r=st.getBoundingClientRect(); P.ox=drag.ox+(e.clientX-drag.x)/r.width; P.oy=drag.oy+(e.clientY-drag.y)/r.height; touch(); });
+  st.addEventListener('pointerup',()=>drag=null); st.addEventListener('pointercancel',()=>drag=null);
+  st.addEventListener('keydown',e=>{ const k={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]}[e.key]; if(k&&P.img){ e.preventDefault(); P.ox+=k[0]; P.oy+=k[1]; touch(); } });
+  st.tabIndex=0; st.setAttribute('aria-label','Photo framing. Use arrow keys to move the photo.');
+}
+function blobOf(W,H,q){
+  const c=document.createElement('canvas'); c.width=W; c.height=H; draw(c,W,H);
+  return new Promise(ok=>c.toBlob(b=>{ if(b&&b.type==='image/webp') ok(b); else c.toBlob(ok,'image/jpeg',q); },'image/webp',q));
+}
+const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'dish';
+const storagePath=url=>{ const m=String(url||'').match(/\/storage\/v1\/object\/public\/dish-photos\/(.+)$/); return m?decodeURIComponent(m[1]):null; };
+async function upload(name){
+  const stamp=Date.now(), base=`${slug(name)}-${stamp}`;
+  const [full,th]=await Promise.all([blobOf(OUT_W,OUT_H,.85),blobOf(TH_W,TH_H,.8)]);
+  const ext=full.type==='image/webp'?'webp':'jpg';
+  const st=sb.storage.from(BUCKET);
+  const a=await st.upload(`${base}.${ext}`,full,{contentType:full.type,cacheControl:'31536000'}); if(a.error) throw a.error;
+  const b=await st.upload(`thumbs/${base}.${ext}`,th,{contentType:th.type,cacheControl:'31536000'}); if(b.error) throw b.error;
+  return {image:st.getPublicUrl(`${base}.${ext}`).data.publicUrl, thumb:st.getPublicUrl(`thumbs/${base}.${ext}`).data.publicUrl};
+}
+$('edForm').addEventListener('submit',async e=>{
+  e.preventDefault(); say('edMsg','',null);
+  const name=$('fn').value.trim(), note=$('fs').value.trim();
+  let category=$('fcat').value; if(category==='__new') category=$('fnc').value.trim();
+  if(!name){ say('edMsg','bad','Please give the dish a title.'); $('fn').focus(); return; }
+  if(!category){ say('edMsg','bad','Please name the new category.'); $('fnc').focus(); return; }
+  if(!P.img){ say('edMsg','bad','Please choose a photo.'); return; }
+  if(DEMO){ say('edMsg','ok','Preview mode: this would be saved once Supabase is connected.'); return; }
+  $('saveDish').disabled=true; $('saveDish').textContent='Saving…';
+  try{
+    const row={name,note,category,updated_at:new Date().toISOString()};
+    const old=editing?[storagePath(editing.image),storagePath(editing.thumb)].filter(Boolean):[];
+    if(P.changed){ Object.assign(row,await upload(name)); }
+    if(editing){
+      const {error}=await sb.from('dishes').update(row).eq('id',editing.id); if(error) throw error;
+      if(P.changed&&old.length) await sb.storage.from(BUCKET).remove(old);
+    } else {
+      row.sort=(dishes.length?Math.max(...dishes.map(d=>d.sort)):0)+10;
+      const {error}=await sb.from('dishes').insert(row); if(error) throw error;
+    }
+    await loadDishes(); renderFilter(); renderGrid(); $('ed').close();
+  }catch(x){ say('edMsg','bad','Could not save: '+(x.message||x)); }
+  finally{ $('saveDish').disabled=false; $('saveDish').textContent='Save'; }
+});
+$('cancel').addEventListener('click',()=>$('ed').close());
+$('del').addEventListener('click',()=>{ $('confirmDel').hidden=false; $('delNo').focus(); });
+$('delNo').addEventListener('click',()=>{ $('confirmDel').hidden=true; });
+$('delYes').addEventListener('click',async()=>{
+  if(DEMO){ say('edMsg','ok','Preview mode: this would be deleted once Supabase is connected.'); $('confirmDel').hidden=true; return; }
+  const d=editing; const {error}=await sb.from('dishes').delete().eq('id',d.id);
+  if(error){ say('edMsg','bad','Could not delete: '+error.message); return; }
+  const paths=[storagePath(d.image),storagePath(d.thumb)].filter(Boolean); if(paths.length) await sb.storage.from(BUCKET).remove(paths);
+  await loadDishes(); renderFilter(); renderGrid(); $('ed').close();
+});
+
+// ---------- look & feel ----------
+let look={...KKC.DEFAULT}, savedLook={...KKC.DEFAULT};
+async function loadLook(){ const s=await KKC.loadSettings(); if(s){ look={font:s.font,palette:s.palette}; savedLook={...look}; KKC.apply(look); } }
+function renderLooks(){
+  $('fonts').innerHTML=Object.entries(KKC.FONTS).map(([k,f])=>`<button type="button" class="opt" data-font="${k}" aria-pressed="${look.font===k}">
+    <span class="nm">${esc(f.label)}${k===savedLook.font?' · live now':''}</span>
+    <span style="font:${f.hw} 26px/1.05 ${f.h}">Kimmie's Kitchen Couture</span>
+    <span style="font:${f.sw} ${Math.round(24*f.ss)}px/1 ${f.s};color:var(--terra)">made with love on Long Island</span>
+    <span style="font:400 15px/1.4 ${f.b};color:var(--soft)">Soulful, from-scratch cooking for your table.</span></button>`).join('');
+  $('palettes').innerHTML=Object.entries(KKC.PALETTES).map(([k,p])=>`<button type="button" class="opt" data-pal="${k}" aria-pressed="${look.palette===k}">
+    <span class="nm">${esc(p.label)}${k===savedLook.palette?' · live now':''}</span>
+    <span class="sw">${[p.bg[0],p.accent,p.deep,p.hi,p.band,p.c1].map(c=>`<span style="background:${c}"></span>`).join('')}</span></button>`).join('');
+}
+$('fonts').addEventListener('click',e=>{ const b=e.target.closest('[data-font]'); if(!b) return; look.font=b.dataset.font; KKC.apply(look); renderLooks(); say('lookMsg','',null); });
+$('palettes').addEventListener('click',e=>{ const b=e.target.closest('[data-pal]'); if(!b) return; look.palette=b.dataset.pal; KKC.apply(look); renderLooks(); say('lookMsg','',null); });
+$('saveLook').addEventListener('click',async()=>{
+  if(DEMO){ say('lookMsg','ok','Preview mode: this look would go live once Supabase is connected.'); return; }
+  const {error}=await sb.from('settings').upsert({id:1,font:look.font,palette:look.palette,updated_at:new Date().toISOString()});
+  if(error){ say('lookMsg','bad','Could not save: '+error.message); return; }
+  savedLook={...look}; KKC.remember(look); renderLooks(); say('lookMsg','ok','Saved. Visitors see the new look on their next page load.');
+});
+
+// ---------- account ----------
+$('emailForm').addEventListener('submit',async e=>{
+  e.preventDefault(); if(DEMO){ say('emailMsg','ok','Preview mode.'); return; }
+  const {error}=await sb.auth.updateUser({email:$('ne').value.trim()},{emailRedirectTo:location.origin+location.pathname});
+  say('emailMsg',error?'bad':'ok',error?error.message:'Check both inboxes: Supabase sent confirmation links. The new email takes over once confirmed.');
+});
+$('pwForm').addEventListener('submit',async e=>{
+  e.preventDefault(); if(DEMO){ say('pwMsg','ok','Preview mode.'); return; }
+  if($('np1').value!==$('np2').value){ say('pwMsg','bad','The two passwords do not match.'); return; }
+  const {error}=await sb.auth.updateUser({password:$('np1').value});
+  say('pwMsg',error?'bad':'ok',error?error.message:'Password changed.'); if(!error) e.target.reset();
+});
+
+$('demoLink').addEventListener('click',e=>{ e.preventDefault(); location.hash='demo'; location.reload(); });
+start();
+}
+</script>
+</body>
+</html>

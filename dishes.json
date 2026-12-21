@@ -1,0 +1,380 @@
+[
+ {
+  "file": "german-chocolate-cake",
+  "name": "German Chocolate Cake",
+  "category": "Desserts",
+  "note": "Toasted pecan-coconut custard frosting",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "shepherds-pie",
+  "name": "Shepherd's Pie",
+  "category": "Comfort Classics",
+  "note": "Crispy onions, Gruy\u00e8re, fresh herbs",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "strawberry-white-chocolate-cheesecake",
+  "name": "Strawberry & White Chocolate Cheesecake",
+  "category": "Desserts",
+  "note": "Chocolate-dipped berries on top",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "rosemary-lamb-chops",
+  "name": "Rosemary Lamb Chops",
+  "category": "Mains",
+  "note": "Pan-basted with garlic and rosemary",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "sunday-roast-plate",
+  "name": "Sunday Roast Plate",
+  "category": "Comfort Classics",
+  "note": "Roast beef, glazed carrots, green beans, mash",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "tomato-quiche",
+  "name": "Tomato & Herb Quiche",
+  "category": "Brunch & Party",
+  "note": "Baked in pairs for a crowd",
+  "w": 1600,
+  "h": 1200,
+  "confirm": false
+ },
+ {
+  "file": "chocolate-cherry-torte",
+  "name": "Chocolate Cherry Torte",
+  "category": "Desserts",
+  "note": "Dark chocolate with candied cherries",
+  "w": 1600,
+  "h": 1200,
+  "confirm": true
+ },
+ {
+  "file": "margherita-pizza",
+  "name": "Margherita Pizza",
+  "category": "Pizza & Pasta",
+  "note": "Fresh mozzarella, basil, homemade dough",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "stuffed-peppers",
+  "name": "Stuffed Peppers",
+  "category": "Comfort Classics",
+  "note": "Hearty filling, melted cheese",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "shrimp-scampi-linguine",
+  "name": "Shrimp Scampi Linguine",
+  "category": "Seafood",
+  "note": "Garlic butter, toasted breadcrumbs",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "lemon-blueberry-bundt",
+  "name": "Lemon Blueberry Bundt",
+  "category": "Desserts",
+  "note": "Lemon glaze and fresh blueberries",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "pan-seared-pork-chops",
+  "name": "Pan-Seared Pork Chops",
+  "category": "Mains",
+  "note": "Bone-in, butter-basted",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "stuffed-cabbage-rolls",
+  "name": "Stuffed Cabbage Rolls",
+  "category": "Comfort Classics",
+  "note": "Slow-baked, old-world style",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "beef-stew-egg-noodles",
+  "name": "Beef Stew over Egg Noodles",
+  "category": "Comfort Classics",
+  "note": "Tender beef, carrots, green beans",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "chocolate-cream-pie",
+  "name": "Chocolate Cream Pie",
+  "category": "Desserts",
+  "note": "Cookie crust, chocolate shavings",
+  "w": 1600,
+  "h": 1200,
+  "confirm": false
+ },
+ {
+  "file": "clam-sausage-pizza",
+  "name": "Clam & Sausage Pizza",
+  "category": "Pizza & Pasta",
+  "note": "White pie with parsley and Parmesan",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "herb-crusted-beef-roast",
+  "name": "Herb-Crusted Beef Roast",
+  "category": "Mains",
+  "note": "Garlic-herb crust, roasted whole",
+  "w": 1600,
+  "h": 1200,
+  "confirm": true
+ },
+ {
+  "file": "baked-stuffed-mussels",
+  "name": "Baked Stuffed Mussels",
+  "category": "Seafood",
+  "note": "Savory crumb and seafood stuffing",
+  "w": 1600,
+  "h": 1200,
+  "confirm": true
+ },
+ {
+  "file": "braised-chicken-tomato-corn",
+  "name": "Braised Chicken with Tomato & Corn",
+  "category": "Mains",
+  "note": "Bright broth, cilantro finish",
+  "w": 1200,
+  "h": 1600,
+  "confirm": true
+ },
+ {
+  "file": "strawberry-shortcake-cake",
+  "name": "Strawberry Shortcake Cake",
+  "category": "Desserts",
+  "note": "Fresh berries and whipped cream",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "chocolate-cupcakes",
+  "name": "Chocolate Cupcakes",
+  "category": "Desserts",
+  "note": "White chocolate shards, cookie crumble",
+  "w": 1600,
+  "h": 1200,
+  "confirm": false
+ },
+ {
+  "file": "grandma-pizza-ricotta-pesto",
+  "name": "Grandma Pizza with Ricotta & Pesto",
+  "category": "Pizza & Pasta",
+  "note": "Sheet-pan crust, dollops of ricotta",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "shrimp-ceviche",
+  "name": "Shrimp Ceviche",
+  "category": "Seafood",
+  "note": "Tomato, onion, cilantro, lime",
+  "w": 1200,
+  "h": 1600,
+  "confirm": true
+ },
+ {
+  "file": "fiesta-layer-dip",
+  "name": "Fiesta Layer Dip",
+  "category": "Brunch & Party",
+  "note": "Party tray with jalape\u00f1o and olives",
+  "w": 1600,
+  "h": 1200,
+  "confirm": false
+ },
+ {
+  "file": "eggplant-parmesan-stacks",
+  "name": "Eggplant Parmesan Stacks",
+  "category": "Mains",
+  "note": "Fresh mozzarella and basil",
+  "w": 1600,
+  "h": 1200,
+  "confirm": true
+ },
+ {
+  "file": "pan-roasted-chicken-thighs",
+  "name": "Pan-Roasted Chicken Thighs",
+  "category": "Mains",
+  "note": "Golden, crisp skin",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "baked-cod-lemon",
+  "name": "Baked Cod with Lemon & Zucchini",
+  "category": "Seafood",
+  "note": "Light, buttery and bright",
+  "w": 1600,
+  "h": 1200,
+  "confirm": true
+ },
+ {
+  "file": "spaghetti-garlic-greens",
+  "name": "Spaghetti with Garlic & Greens",
+  "category": "Pizza & Pasta",
+  "note": "Olive oil, garlic, saut\u00e9ed greens",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "chocolate-almond-cake",
+  "name": "Chocolate Almond Cake",
+  "category": "Desserts",
+  "note": "Toasted almonds and cherries",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "garlic-green-beans",
+  "name": "Garlic Green Beans",
+  "category": "Sides",
+  "note": "Simple, crisp-tender",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "bacon-topped-cabbage-bake",
+  "name": "Bacon-Topped Cabbage Bake",
+  "category": "Comfort Classics",
+  "note": "Layered in tomato sauce",
+  "w": 1200,
+  "h": 1600,
+  "confirm": true
+ },
+ {
+  "file": "sesame-party-sliders",
+  "name": "Sesame Party Sliders",
+  "category": "Brunch & Party",
+  "note": "Baked pull-apart sandwiches",
+  "w": 1600,
+  "h": 1200,
+  "confirm": false
+ },
+ {
+  "file": "herbed-meatballs",
+  "name": "Herbed Meatballs",
+  "category": "Mains",
+  "note": "Pan-browned, made by the dozen",
+  "w": 1200,
+  "h": 1600,
+  "confirm": true
+ },
+ {
+  "file": "spice-glazed-salmon",
+  "name": "Spice-Glazed Salmon",
+  "category": "Seafood",
+  "note": "Caramelized, oven-roasted",
+  "w": 1200,
+  "h": 1600,
+  "confirm": true
+ },
+ {
+  "file": "bruschetta-chicken",
+  "name": "Bruschetta Chicken",
+  "category": "Mains",
+  "note": "Fresh tomato topping",
+  "w": 1600,
+  "h": 1200,
+  "confirm": true
+ },
+ {
+  "file": "baked-chicken-cutlets",
+  "name": "Baked Chicken Cutlets",
+  "category": "Mains",
+  "note": "Parmesan and parsley",
+  "w": 1600,
+  "h": 1200,
+  "confirm": true
+ },
+ {
+  "file": "mediterranean-baked-fish",
+  "name": "Mediterranean Baked Fish",
+  "category": "Seafood",
+  "note": "Peppers, tomatoes, fresh herbs",
+  "w": 1200,
+  "h": 1600,
+  "confirm": true
+ },
+ {
+  "file": "sausage-pepper-ragu",
+  "name": "Sausage & Pepper Rag\u00f9",
+  "category": "Comfort Classics",
+  "note": "Slow-simmered",
+  "w": 1200,
+  "h": 1600,
+  "confirm": true
+ },
+ {
+  "file": "oatmeal-chocolate-chunk-cookies",
+  "name": "Oatmeal Chocolate Chunk Cookies",
+  "category": "Desserts",
+  "note": "Big, chewy, bakery-style",
+  "w": 900,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "sprinkle-sugar-cookies",
+  "name": "Sprinkle Sugar Cookies",
+  "category": "Desserts",
+  "note": "Party-ready and colorful",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "chocolate-candy-bark",
+  "name": "Chocolate Candy Bark",
+  "category": "Desserts",
+  "note": "Loaded sheet of treats",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ },
+ {
+  "file": "holiday-cookie-gift-bundle",
+  "name": "Holiday Cookie Gift Bundle",
+  "category": "Desserts",
+  "note": "Wrapped with rosemary and ribbon",
+  "w": 1200,
+  "h": 1600,
+  "confirm": false
+ }
+]

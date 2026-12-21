@@ -8,6 +8,7 @@ Static site, hosted on Hostinger (auto-deployed from this repo's `main` branch).
 
 | File | Status |
 |---|---|
+| `menus.html` | Sample menus — full course descriptions; add menus in the MENUS list |
 | `gallery.html` | Dish gallery — filter, search, full-size viewer |
 | `index.html` | Homepage — services, featured dishes, sample menu, how it works |
 | `quote.html` | Quote request form — Web3Forms email to Kimmie, hCaptcha, Long Island ZIP check. Needs the access key pasted in (search YOUR_WEB3FORMS_ACCESS_KEY) |

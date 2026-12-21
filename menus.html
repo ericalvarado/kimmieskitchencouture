@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menus — Kimmie's Kitchen Couture</title>
+<meta name="claude:search" content="Sample menus page for a small Long Island private chef and catering kitchen. Visitors read full multi-course menus with dish descriptions, laid out like a printed dinner menu card, and can request any menu for their own event. Warm bohemian look with arched photos and handwritten accents.">
+<meta name="description" content="Sample menus from Kimmie's Kitchen Couture, like the Holiday Family Celebration: French onion soup, chuck roast, Gruyère popovers and German chocolate cake. Every menu is tailored to your table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6EEE1,#221812);--card:light-dark(#FFFAF2,#2E2219);--ink:light-dark(#3B2A20,#F3E8D8);--soft:light-dark(#5A4636,#CDB9A0);--line:light-dark(#E2D3BB,#4A382B);--jute:light-dark(#EADBC4,#3A2B20);--terra:light-dark(#9C4A2C,#E79A74);--indigo:#2F4A6E;--apricot:#E0A96D;--dot:light-dark(#DCC9AB,#3A2B20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.hand{font:600 1.6rem/1 Caveat,cursive;color:var(--terra)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+a{color:var(--terra)}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:#9C4A2C;color:#FFFAF2;text-decoration:none;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{background:#3B2A20;color:#F6EEE1}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{font:600 24px/1 Fraunces,serif;color:#F6EEE1;text-decoration:none}.brand i{font-weight:400;color:var(--apricot)}
+.nav ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;align-items:center}
+.nav ul a{color:#F6EEE1;text-decoration:none;font-weight:500;padding:10px 0;display:inline-block}
+.nav ul a[aria-current]{border-bottom:2px solid var(--apricot)}
+.nav .cta{background:var(--terra);color:#FFFAF2;border-radius:999px;padding:10px 18px}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kimmie's Kitchen <i>Couture</i></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menus.html" aria-current="page">Menus</a></li>
+      <li><a href="gallery.html">Dish gallery</a></li>
+      <li><a class="cta" href="quote.html">Request a quote</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<style>
+.top{background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.6px);background-size:22px 22px;padding-block:clamp(36px,6vw,64px) 28px}
+.top h1{font-size:clamp(42px,6vw,64px);margin:8px 0 12px}.top h1 i{font-weight:400;color:var(--terra)}
+.top p{margin:0;color:var(--soft);max-width:38em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.jump a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500}
+</style>
+<section class="top">
+  <div class="wrap">
+    <div class="hand">a taste of what she cooks</div>
+    <h1>Sample <i>menus</i></h1>
+    <p>Real menus Kimmie has cooked for families and guests. Use one as-is, or as a starting point: every menu is tailored to your table, your tastes and any allergies.</p>
+    <nav class="jump" id="jump" aria-label="Menus on this page" hidden></nav>
+  </div>
+</section>
+
+<style>
+.menus{padding-block:24px 72px;display:flex;flex-direction:column;gap:64px}
+.m{display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,48px);align-items:flex-start;scroll-margin-top:24px}
+.card{flex:999 1 560px;background:var(--card);border:1.5px solid var(--line);border-radius:260px 260px 32px 32px;padding:clamp(72px,9vw,110px) clamp(22px,5vw,64px) clamp(32px,5vw,52px);text-align:center;box-shadow:0 30px 50px -36px rgba(40,25,15,.5)}
+.card h2{font-size:clamp(36px,5vw,54px);font-style:italic;font-weight:500}
+.yr{font:600 14px Karla;letter-spacing:.3em;color:var(--soft);margin-top:10px}
+.orn{color:var(--terra);letter-spacing:.5em;margin:18px 0 8px}
+.course{margin-top:34px}
+.course h3{font:600 13px Karla,sans-serif;letter-spacing:.28em;color:var(--terra)}
+.dish{margin-top:12px}
+.dish strong{display:block;font:500 clamp(22px,2.6vw,28px)/1.15 Fraunces,serif}
+.dish p{margin:8px auto 0;max-width:34em;color:var(--soft);font-size:16px;line-height:1.6}
+.card .foot{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pics{flex:1 1 280px;display:flex;flex-direction:column;gap:22px}
+.pics figure{margin:0}
+.pics img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:6px solid var(--card);border-radius:200px 200px 22px 22px;box-shadow:0 18px 30px -18px rgba(40,25,15,.55)}
+.pics figcaption{font:600 22px Caveat,cursive;color:var(--soft);text-align:center;margin-top:8px}
+</style>
+<main class="wrap menus" id="menus"></main>
+
+<div aria-hidden="true" id="band" style="background:var(--indigo);height:44px;overflow:hidden;display:flex;align-items:center;gap:24px;justify-content:center"></div>
+
+<style>
+.ask{background:var(--terra);color:#FFFAF2}
+.ask .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-block:52px}
+.ask h2{font-size:clamp(30px,4vw,44px)}.ask h2 i{font-weight:400;color:#FFE2C4}
+.ask p{margin:8px 0 0;max-width:36em;color:#FBE9DA}
+.ask .btn{background:#FFFAF2;color:#9C4A2C}
+footer{background:#3B2A20;color:light-dark(#D9C4A5,#CDB9A0)}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+footer .b2{font:600 26px Fraunces,serif;color:light-dark(#F6EEE1,#F3E8D8)}footer .b2 i{font-weight:400;color:var(--apricot)}
+footer a{color:inherit}
+</style>
+<section class="ask">
+  <div class="wrap">
+    <div>
+      <h2>Dreaming up <i>your own</i> menu?</h2>
+      <p>Tell Kimmie what you love and she'll build a menu around it. Serving Nassau and Suffolk counties only.</p>
+    </div>
+    <a class="btn" href="quote.html">Request a quote</a>
+  </div>
+</section>
+<footer><div class="wrap"><span class="b2">Kimmie's Kitchen <i>Couture</i></span><span><a href="index.html">Home</a> · <a href="menus.html">Menus</a> · <a href="gallery.html">Dish gallery</a> · <a href="quote.html">Request a quote</a></span></div></footer>
+
+<script>
+{
+// To add a menu: copy one block in MENUS and edit it. Photos come from images/dishes/thumbs/.
+const MENUS=[
+ {id:"holiday-family-celebration",title:"Holiday Family Celebration",year:"2026",
+  photos:[["sunday-roast-plate","her roast, carrots & green beans"],["german-chocolate-cake","and the German chocolate cake"]],
+  courses:[
+   ["First course",[["French Onion Soup","Slow-caramelized sweet onions and shallots simmered in a deeply flavored bone broth infused with dry sherry and fresh thyme, broiled beneath a toasted garlic artisan crouton and a bubbly blanket of melted Gruyère cheese."]]],
+   ["Second course",[["Butter Lettuce Salad with Snap Peas and Radishes","Tender butter lettuce, crisp sugar snap peas, thinly sliced radishes, and shallots tossed in a house-made Champagne vinaigrette, finished with warm, panko-crusted rounds of fresh goat cheese, crisp on the outside and meltingly soft within."]]],
+   ["Main course",[["Oven Roasted Chuck Roast","Slow-simmered beef chuck roast infused with fresh rosemary, thyme, and red wine aromatics, served over a velvety purée of russet potatoes and sweet turnips whipped with slow-roasted garlic, rich cream, sweet butter, and minced garden herbs."]]],
+   ["Accompaniments",[["Honey-Glazed Heirloom Carrots, Green Beans with Spätzle & Rotkohl","Oven-roasted heirloom carrots glazed in wildflower honey and sweet cream butter with flaky sea salt and garden thyme; vibrant blanched and sautéed green beans folded with hand-pressed German spätzle in nutty brown butter and caramelized shallots; and traditional German Rotkohl, shredded red cabbage slow-braised with sweet-tart McIntosh apples, caramelized shallots, apple cider vinegar, and warm mulling spices."]]],
+   ["From the oven",[["Gruyère Popovers","Crisp, delicate popovers with a custard-like center infused with aged cave-ripened Gruyère and flaky sea salt, served alongside house-whipped spiced honey butter."]]],
+   ["Dessert",[["German Chocolate Cake","Delicate dark-and-sweet chocolate sponge layered with a house-made, slow-cooked custard frosting of toasted pecans and shredded coconut, finished with a rich chocolate ganache drizzle and a quenelle of vanilla bean ice cream."]]]
+  ]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('menus').innerHTML=MENUS.map((m,i)=>`
+<article class="m" id="${esc(m.id)}">
+  <div class="card">
+    <div class="hand">${i===0?'a recent menu':'another favorite'}</div>
+    <h2>${esc(m.title)}</h2>
+    ${m.year?`<div class="yr">${esc(m.year)}</div>`:''}
+    <div class="orn" aria-hidden="true">— ✦ —</div>
+    ${m.courses.map(([c,ds])=>`<section class="course"><h3>${esc(c.toUpperCase())}</h3>${ds.map(([n,d])=>`<div class="dish"><strong>${esc(n)}</strong><p>${esc(d)}</p></div>`).join('')}</section>`).join('')}
+    <div class="foot">
+      <div class="orn" aria-hidden="true">— ✦ —</div>
+      <a class="btn" href="quote.html?dish=${encodeURIComponent(m.title+' menu')}">Request this menu</a>
+      <span class="hand" style="font-size:22px;color:var(--soft)">every menu is made for you</span>
+    </div>
+  </div>
+  <div class="pics">${(m.photos||[]).map(([f,cap])=>`<figure><img src="images/dishes/thumbs/${esc(f)}.webp" alt="${esc(cap)}" loading="lazy" width="540" height="720"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
+</article>`).join('');
+if(MENUS.length>1){const j=document.getElementById('jump');j.hidden=false;j.innerHTML=MENUS.map(m=>`<a href="#${esc(m.id)}">${esc(m.title)}</a>`).join('')}
+document.getElementById('band').innerHTML=Array.from({length:28},()=>'<svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="#F6EEE1" stroke-width="1.4" style="flex:none"><path d="M13 2 L16 10 L24 13 L16 16 L13 24 L10 16 L2 13 L10 10 Z"/><circle cx="13" cy="13" r="2.4" fill="#E0A96D" stroke="none"/></svg>').join('');
+}
+</script>
+</body>
+</html>

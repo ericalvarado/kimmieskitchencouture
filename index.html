@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimmie's Kitchen Couture — Private chef & catering on Long Island</title>
+<meta name="claude:search" content="Homepage for a small Long Island private chef and catering kitchen. Visitors see the services offered, featured dishes, a sample holiday menu and how booking works, then go to the dish gallery or request a quote. Warm bohemian look with arched food photos, handwritten accents and a folk-pattern band, like a boutique caterer's website.">
+<meta name="description" content="Soulful, from-scratch cooking for your table: private dinners, holiday feasts, weekly meal prep and event catering. Serving Nassau and Suffolk counties, Long Island.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6EEE1,#221812);--card:light-dark(#FFFAF2,#2E2219);--ink:light-dark(#3B2A20,#F3E8D8);--soft:light-dark(#5A4636,#CDB9A0);--line:light-dark(#E2D3BB,#4A382B);--jute:light-dark(#EADBC4,#3A2B20);--terra:light-dark(#9C4A2C,#E79A74);--sage:#6B7F5E;--indigo:#2F4A6E;--ochre:#B5762F;--apricot:#E0A96D;--dot:light-dark(#DCC9AB,#3A2B20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4vw,46px)}h2 i{font-weight:400;color:var(--terra)}
+.hand{font:600 1.6rem/1 Caveat,cursive;color:var(--terra)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+section{padding-block:clamp(48px,7vw,88px)}
+a{color:var(--terra)}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--terra);color:#FFFAF2;text-decoration:none;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{background:var(--ink);color:var(--bg)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{font:600 24px/1 Fraunces,serif;color:var(--bg);text-decoration:none}.brand i{font-weight:400;color:var(--apricot)}
+.nav ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;align-items:center}
+.nav ul a{color:var(--bg);text-decoration:none;font-weight:500;padding:10px 0;display:inline-block}
+.nav ul a[aria-current]{border-bottom:2px solid var(--apricot)}
+.nav .cta{background:var(--terra);color:#FFFAF2;border-radius:999px;padding:10px 18px}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kimmie's Kitchen <i>Couture</i></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="gallery.html">Dish gallery</a></li>
+      <li><a class="cta" href="quote.html">Request a quote</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<style>
+.hero{background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.6px);background-size:22px 22px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(32px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(48px,7vw,84px);letter-spacing:-.02em;margin:12px 0 18px;line-height:.95}.hero h1 i{font-weight:400;color:var(--terra)}
+.hero p{max-width:32em;color:var(--soft);margin:0 0 26px;font-size:19px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.col{position:relative;display:flex;align-items:flex-end;justify-content:center;height:clamp(340px,44vw,520px)}
+.col img{object-fit:cover;border:6px solid var(--card);box-shadow:0 18px 30px -18px rgba(40,25,15,.6);border-radius:220px 220px 18px 18px}
+.col .a{width:32%;height:66%;transform:rotate(-5deg);margin-right:-6%;margin-bottom:18px}
+.col .b{width:42%;height:92%;position:relative;z-index:2}
+.col .c{width:32%;height:62%;transform:rotate(5deg);margin-left:-6%;margin-bottom:28px}
+.stamp{position:absolute;top:0;right:2%;z-index:3;width:clamp(110px,12vw,150px);height:auto;transform:rotate(-12deg)}
+.note{position:absolute;bottom:-4px;left:4%;z-index:3;background:var(--card);padding:6px 14px;border-radius:12px;transform:rotate(-4deg);font:600 22px Caveat,cursive;box-shadow:0 8px 18px -10px rgba(40,25,15,.5)}
+.sprig{position:absolute;left:-12px;bottom:-14px;opacity:.8}
+</style>
+<section class="hero">
+  <svg class="sprig" aria-hidden="true" width="150" height="180" viewBox="0 0 120 150" fill="none" stroke="#6B7F5E" stroke-width="2" stroke-linecap="round"><path d="M20 148 C30 110 50 70 95 20"/><path d="M34 112 q-22 -4 -28 -26 q22 4 28 26z"/><path d="M44 92 q20 -10 22 -32 q-20 10 -22 32z"/><path d="M56 74 q-20 -8 -22 -30 q20 8 22 30z"/><path d="M70 56 q20 -8 26 -28 q-20 6 -26 28z"/><path d="M84 36 q-14 -10 -12 -28 q14 10 12 28z"/></svg>
+  <div class="wrap">
+    <div>
+      <div class="hand">made with love on Long Island</div>
+      <h1>Kimmie's Kitchen<br><i>Couture</i></h1>
+      <p>Soulful, from-scratch cooking for your table, from cozy family feasts to weekly meal prep. Tell Kimmie what you're dreaming of and she'll craft a menu and a quote just for you.</p>
+      <div class="row">
+        <a class="btn" href="quote.html">Request a quote
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="gallery.html">Browse her dishes</a>
+      </div>
+    </div>
+    <div class="col">
+      <img class="a" src="images/dishes/thumbs/rosemary-lamb-chops.webp" alt="Rosemary lamb chops in a pan" width="540" height="720">
+      <img class="b" src="images/dishes/thumbs/shepherds-pie.webp" alt="Six shepherd's pies topped with cheese, crispy onions and herbs" width="540" height="720">
+      <img class="c" src="images/dishes/thumbs/german-chocolate-cake.webp" alt="German chocolate cake with pecan-coconut frosting" width="540" height="720">
+      <svg class="stamp" role="img" aria-label="Serving Long Island only: Nassau and Suffolk" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="72" fill="#9C4A2C"/>
+        <circle cx="75" cy="75" r="62" fill="none" stroke="#F6EEE1" stroke-width="1" stroke-dasharray="3 4"/>
+        <defs><path id="ring" d="M75 75 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs>
+        <text fill="#F6EEE1" style="font:600 12.5px Karla,sans-serif;letter-spacing:2.4px"><textPath href="#ring">LONG ISLAND ONLY • NASSAU &amp; SUFFOLK •</textPath></text>
+        <path d="M75 92s-13-11.5-13-21.3a13 13 0 0 1 26 0C88 80.5 75 92 75 92z" fill="none" stroke="#F6EEE1" stroke-width="2.2"/><circle cx="75" cy="70.5" r="4.5" fill="#F6EEE1"/>
+      </svg>
+      <div class="note">her shepherd's pie ♡</div>
+    </div>
+  </div>
+</section>
+
+<div aria-hidden="true" id="band" style="background:var(--indigo);height:48px;overflow:hidden;display:flex;align-items:center;gap:24px;justify-content:center"></div>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:32px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.svc h3{font-size:24px}
+.svc p{margin:0;color:var(--soft)}
+.ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#FFFAF2}
+</style>
+<section id="services">
+  <div class="wrap">
+    <div class="hand">what she cooks for you</div>
+    <h2 style="margin-top:6px">Four ways to bring Kimmie <i>to your table</i></h2>
+    <div class="svc">
+      <article><span class="ico" style="background:var(--terra)"><svg width="28" height="28" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 24h26M7 24a10 10 0 0 1 20 0M17 14v-3M15 11h4M3 28h28"/></svg></span>
+        <h3>Private dinners</h3><p>Plated, multi-course meals cooked for your guests at home: anniversaries, birthdays, date nights.</p></article>
+      <article><span class="ico" style="background:var(--sage)"><svg width="28" height="28" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="17" r="11"/><path d="M17 6c-3 3-3 6 0 8M28 17c-3-3-6-3-8 0M17 28c3-3 3-6 0-8M6 17c3 3 6 3 8 0"/></svg></span>
+        <h3>Holiday feasts</h3><p>Family-style spreads for the days that matter, from soup through dessert, ready to serve.</p></article>
+      <article><span class="ico" style="background:var(--indigo)"><svg width="28" height="28" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="12" width="12" height="14" rx="3"/><rect x="18" y="12" width="12" height="14" rx="3"/><path d="M4 16h12M18 16h12M10 8v-2M24 8v-2"/></svg></span>
+        <h3>Weekly meal prep</h3><p>Home-cooked meals for your week, portioned and ready to heat. Comfort food without the cooking.</p></article>
+      <article><span class="ico" style="background:var(--ochre)"><svg width="28" height="28" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 4h6l-1 9a2 2 0 0 1-4 0zM13 15v13M9 28h8M20 4h6l-1 9a2 2 0 0 1-4 0zM23 15v13M19 28h8"/></svg></span>
+        <h3>Event catering</h3><p>Showers, parties and gatherings: party trays, sliders, dips and dessert tables.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{background:var(--jute)}
+.feat .head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:16px;margin-top:28px}
+.strip a{display:block;text-decoration:none;color:var(--ink)}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:120px 120px 16px 16px;border:5px solid var(--card);display:block;transition:transform .2s}
+.strip a:hover img{transform:translateY(-4px)}
+.strip span{display:block;font:600 18px/1.2 Fraunces,serif;margin-top:10px;text-align:center}
+</style>
+<section class="feat">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="hand">a few favorites</div><h2 style="margin-top:6px">From Kimmie's <i>table</i></h2></div>
+      <a class="btn ghost" href="gallery.html">See all dishes</a>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(28px,5vw,56px);align-items:start}
+.menu{background:var(--ink);color:light-dark(#F6EEE1,#F3E8D8);border-radius:220px 220px 28px 28px;padding:80px clamp(24px,4vw,44px) 40px;text-align:center}
+.menu .hand{color:var(--apricot)}
+.menu h3{font:italic 500 32px/1.1 Fraunces,serif;margin:8px 0 6px}
+.menu dl{margin:20px 0 0;display:grid;gap:14px}
+.menu dt{font:600 12px Karla;letter-spacing:.2em;color:#D9C4A5}
+.menu dd{margin:2px 0 0;font:500 20px/1.25 Fraunces,serif}
+.steps{display:grid;gap:22px;margin-top:24px}
+.steps div{display:flex;gap:18px;align-items:flex-start}
+.steps b{font:600 52px/.8 Caveat,cursive;color:var(--terra);width:36px;flex:none}
+.steps h3{font-size:22px;margin-bottom:4px}
+.steps p{margin:0;color:var(--soft)}
+.area{margin-top:28px;display:flex;gap:14px;align-items:flex-start;padding:20px;border:2px dashed var(--line);border-radius:22px}
+</style>
+<section>
+  <div class="wrap two">
+    <div class="menu">
+      <div class="hand">a taste of a recent menu</div>
+      <h3>Holiday Family Celebration</h3>
+      <div aria-hidden="true" style="color:var(--apricot);letter-spacing:.4em">✦ ✦ ✦</div>
+      <dl>
+        <div><dt>FIRST COURSE</dt><dd>French Onion Soup</dd></div>
+        <div><dt>SECOND COURSE</dt><dd>Butter Lettuce Salad, Warm Goat Cheese</dd></div>
+        <div><dt>MAIN COURSE</dt><dd>Oven Roasted Chuck Roast, Garlic Potato–Turnip Purée</dd></div>
+        <div><dt>FROM THE OVEN</dt><dd>Gruyère Popovers, Spiced Honey Butter</dd></div>
+        <div><dt>DESSERT</dt><dd>German Chocolate Cake</dd></div>
+      </dl>
+      <div class="hand" style="margin-top:22px;font-size:24px">every menu is made for you</div>
+    </div>
+    <div>
+      <div class="hand">simple as can be</div>
+      <h2 style="margin-top:6px">How it <i>works</i></h2>
+      <div class="steps">
+        <div><b>1</b><div><h3>Tell us about your occasion</h3><p>Date, guest count, tastes and any allergies, in a short quote request.</p></div></div>
+        <div><b>2</b><div><h3>Kimmie reaches out</h3><p>She'll talk through ideas with you and send a menu and a quote.</p></div></div>
+        <div><b>3</b><div><h3>She cooks, you gather</h3><p>Everything is made from scratch, so you can enjoy your guests.</p></div></div>
+      </div>
+      <div class="area">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex:none;color:var(--terra)"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <p style="margin:0"><strong>Long Island only.</strong> Kimmie serves Nassau and Suffolk counties. Requests from outside Long Island can't be accepted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ask{background:var(--terra);color:#FFFAF2}
+.ask .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.ask h2 i{color:#FFE2C4}
+.ask p{margin:8px 0 0;max-width:36em;color:#FBE9DA}
+.ask .btn{background:#FFFAF2;color:#9C4A2C}
+footer{background:var(--ink);color:light-dark(#D9C4A5,#CDB9A0)}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+footer .brand2{font:600 26px Fraunces,serif;color:light-dark(#F6EEE1,#F3E8D8)}footer .brand2 i{font-weight:400;color:var(--apricot)}
+footer a{color:inherit}
+</style>
+<section class="ask">
+  <div class="wrap">
+    <div>
+      <h2>Let's plan <i>your</i> table</h2>
+      <p>It takes about three minutes. Kimmie replies personally, and submitting doesn't reserve your date.</p>
+    </div>
+    <a class="btn" href="quote.html">Request a quote
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span class="brand2">Kimmie's Kitchen <i>Couture</i></span>
+    <span><a href="gallery.html">Dish gallery</a> · <a href="quote.html">Request a quote</a> · Nassau &amp; Suffolk, Long Island</span>
+  </div>
+</footer>
+
+<script>
+{
+const FEATURED=[["german-chocolate-cake","German Chocolate Cake"],["rosemary-lamb-chops","Rosemary Lamb Chops"],["strawberry-white-chocolate-cheesecake","White Chocolate Cheesecake"],["shrimp-scampi-linguine","Shrimp Scampi Linguine"],["tomato-quiche","Tomato & Herb Quiche"],["lemon-blueberry-bundt","Lemon Blueberry Bundt"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('strip').innerHTML=FEATURED.map(([f,n])=>`<a href="gallery.html"><img src="images/dishes/thumbs/${esc(f)}.webp" alt="${esc(n)}" loading="lazy" width="540" height="720"><span>${esc(n)}</span></a>`).join('');
+document.getElementById('band').innerHTML=Array.from({length:28},()=>'<svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="#F6EEE1" stroke-width="1.4" style="flex:none"><path d="M13 2 L16 10 L24 13 L16 16 L13 24 L10 16 L2 13 L10 10 Z"/><circle cx="13" cy="13" r="2.4" fill="#E0A96D" stroke="none"/></svg>').join('');
+}
+</script>
+</body>
+</html>

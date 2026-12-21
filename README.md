@@ -9,7 +9,7 @@ Static site, hosted on Hostinger (auto-deployed from this repo's `main` branch).
 | File | Status |
 |---|---|
 | `gallery.html` | Dish gallery — filter, search, full-size viewer |
-| `index.html` | Homepage — to do |
+| `index.html` | Homepage — services, featured dishes, sample menu, how it works |
 | `quote.html` | Quote request form (emails Kimmie, human check, Long Island ZIP check) — to do |
 
 ## Editing the dish gallery

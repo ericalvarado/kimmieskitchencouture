@@ -108,3 +108,11 @@ select * from (values
   ('Holiday Cookie Gift Bundle', 'Wrapped with rosemary and ribbon', 'Desserts', 'images/dishes/holiday-cookie-gift-bundle.webp', 'images/dishes/thumbs/holiday-cookie-gift-bundle.webp', 410)
 ) as v(name, note, category, image, thumb, sort)
 where not exists (select 1 from public.dishes);
+
+-- 6. Let the website (anon) read, and signed-in admins edit.
+--    Newer Supabase projects don't grant table access to the API roles automatically.
+grant usage on schema public to anon, authenticated;
+grant select on public.dishes, public.settings to anon, authenticated;
+grant insert, update, delete on public.dishes, public.settings to authenticated;
+grant select on public.admins to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;

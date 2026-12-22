@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kimmie's Kitchen Couture — Dish gallery</title>
-<meta name="claude:search" content="A browsable photo gallery of past dishes from a small Long Island catering kitchen. Visitors filter by category such as desserts, seafood or comfort classics, search by name, and open any dish in a full-size lightbox. Warm bohemian look with arched photos, handwritten accents and a folk-pattern band, like a restaurant portfolio or food lookbook.">
-<meta name="description" content="Browse dishes Kimmie has cooked for clients and family: comfort classics, seafood, pizza, party trays and from-scratch desserts. Serving Nassau and Suffolk, Long Island.">
+<meta name="claude:search" content="A browsable photo gallery of past dishes from a Long Island private chef who cooks in clients' homes. Visitors filter by category such as desserts, seafood or comfort classics, search by name, and open any dish in a full-size lightbox. Warm bohemian look with arched photos, handwritten accents and a folk-pattern band, like a restaurant portfolio or food lookbook.">
+<meta name="description" content="Browse dishes Kimmie has cooked for family, friends and guests: comfort classics, seafood, pizza and from-scratch desserts.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F6EEE1,#221812);--card:light-dark(#FFFAF2,#2E2219);--ink:light-dark(#3B2A20,#F3E8D8);--soft:light-dark(#5A4636,#CDB9A0);--line:light-dark(#E2D3BB,#4A382B);--jute:light-dark(#EADBC4,#3A2B20);--terra:light-dark(#9C4A2C,#E79A74);--indigo:#2F4A6E;--apricot:#E0A96D;--dot:light-dark(#DCC9AB,#3A2B20)}
@@ -41,7 +42,7 @@ button,input{font:inherit;color:inherit}
       <li><a href="index.html">Home</a></li>
       <li><a href="menus.html">Menus</a></li>
       <li><a href="gallery.html" aria-current="page">Dish gallery</a></li>
-      <li><a class="cta" href="quote.html">Request a quote</a></li>
+      <li><a class="cta" href="contact.html">Get in touch</a></li>
     </ul></nav>
   </div>
 </header>
@@ -127,9 +128,9 @@ footer .hand{color:var(--hi);font-size:22px}
   <div class="wrap">
     <div>
       <h2>Want one of these at <i>your</i> table?</h2>
-      <p>Mention the dishes you love in your request and Kimmie will build a menu and quote around them. Serving Nassau and Suffolk counties only.</p>
+      <p>Tell Kimmie which dishes you love and she'll build a menu around them, then cook it in your kitchen. Long Island only.</p>
     </div>
-    <a class="btn" href="quote.html">Request a quote
+    <a class="btn" href="contact.html">Get in touch
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
@@ -159,7 +160,7 @@ dialog::backdrop{background:rgba(30,20,14,.82)}
       <div class="row">
         <button class="ib" id="prev" aria-label="Previous dish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="ib" id="next" aria-label="Next dish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-        <a class="btn" id="lbq" href="quote.html" style="min-height:44px;padding:0 20px">Ask Kimmie about this dish</a>
+        <a class="btn" id="lbq" href="contact.html" style="min-height:44px;padding:0 20px">Ask Kimmie about this dish</a>
       </div>
       <span id="lbp" style="font-size:14px;color:var(--soft)"></span>
     </div>
@@ -248,7 +249,7 @@ function open(i){
   $('lbi').src=d.img; $('lbi').alt=d.name;
   $('lbt').textContent=d.name; $('lbn').textContent=d.note; $('lbc').textContent=d.cat;
   $('lbp').textContent=`${cur+1} of ${shown.length}`;
-  $('lbq').href='quote.html?dish='+encodeURIComponent(d.name);
+  $('lbq').href='contact.html?dish='+encodeURIComponent(d.name);
   if(!$('lb').open) $('lb').showModal();
 }
 

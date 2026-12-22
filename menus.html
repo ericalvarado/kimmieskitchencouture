@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menus — Kimmie's Kitchen Couture</title>
-<meta name="claude:search" content="Sample menus page for a small Long Island private chef and catering kitchen. Visitors read full multi-course menus with dish descriptions, laid out like a printed dinner menu card, and can request any menu for their own event. Warm bohemian look with arched photos and handwritten accents.">
+<meta name="claude:search" content="Sample menus page for a Long Island private chef who cooks in clients' homes. Visitors read full multi-course menus with dish descriptions, laid out like a printed dinner menu card, and can request any menu for their own event. Warm bohemian look with arched photos and handwritten accents.">
 <meta name="description" content="Sample menus from Kimmie's Kitchen Couture, like the Holiday Family Celebration: French onion soup, chuck roast, Gruyère popovers and German chocolate cake. Every menu is tailored to your table.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F6EEE1,#221812);--card:light-dark(#FFFAF2,#2E2219);--ink:light-dark(#3B2A20,#F3E8D8);--soft:light-dark(#5A4636,#CDB9A0);--line:light-dark(#E2D3BB,#4A382B);--jute:light-dark(#EADBC4,#3A2B20);--terra:light-dark(#9C4A2C,#E79A74);--indigo:#2F4A6E;--apricot:#E0A96D;--dot:light-dark(#DCC9AB,#3A2B20)}
@@ -42,7 +43,7 @@ a{color:var(--terra)}
       <li><a href="index.html">Home</a></li>
       <li><a href="menus.html" aria-current="page">Menus</a></li>
       <li><a href="gallery.html">Dish gallery</a></li>
-      <li><a class="cta" href="quote.html">Request a quote</a></li>
+      <li><a class="cta" href="contact.html">Get in touch</a></li>
     </ul></nav>
   </div>
 </header>
@@ -100,12 +101,12 @@ footer a{color:inherit}
   <div class="wrap">
     <div>
       <h2>Dreaming up <i>your own</i> menu?</h2>
-      <p>Tell Kimmie what you love and she'll build a menu around it. Serving Nassau and Suffolk counties only.</p>
+      <p>Tell Kimmie what you love and she'll build a menu around it, then cook it in your kitchen. Long Island only.</p>
     </div>
-    <a class="btn" href="quote.html">Request a quote</a>
+    <a class="btn" href="contact.html">Get in touch</a>
   </div>
 </section>
-<footer><div class="wrap"><span class="b2">Kimmie's Kitchen <i>Couture</i></span><span><a href="index.html">Home</a> · <a href="menus.html">Menus</a> · <a href="gallery.html">Dish gallery</a> · <a href="quote.html">Request a quote</a></span></div></footer>
+<footer><div class="wrap"><span class="b2">Kimmie's Kitchen <i>Couture</i></span><span><a href="index.html">Home</a> · <a href="menus.html">Menus</a> · <a href="gallery.html">Dish gallery</a> · <a href="contact.html">Get in touch</a></span></div></footer>
 
 <script>
 {
@@ -133,7 +134,7 @@ document.getElementById('menus').innerHTML=MENUS.map((m,i)=>`
     ${m.courses.map(([c,ds])=>`<section class="course"><h3>${esc(c.toUpperCase())}</h3>${ds.map(([n,d])=>`<div class="dish"><strong>${esc(n)}</strong><p>${esc(d)}</p></div>`).join('')}</section>`).join('')}
     <div class="foot">
       <div class="orn" aria-hidden="true">— ✦ —</div>
-      <a class="btn" href="quote.html?dish=${encodeURIComponent(m.title+' menu')}">Request this menu</a>
+      <a class="btn" href="contact.html?dish=${encodeURIComponent(m.title+' menu')}">Ask about this menu</a>
       <span class="hand" style="font-size:22px;color:var(--soft)">every menu is made for you</span>
     </div>
   </div>

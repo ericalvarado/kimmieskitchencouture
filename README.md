@@ -15,7 +15,7 @@ Static site, hosted on Hostinger (auto-deployed from this repo's `main` branch).
 
 ## Admin page (`admin.html`)
 
-Sign in to edit dishes (replace / rotate / crop photos to the site's 4:5 frame, title, subtitle, category, add, delete, reorder), pick one of 6 font combinations and 3 color palettes, and change the recovery email or password.
+Sign in to manage categories (add, rename, reorder, delete), edit dishes (replace / rotate / crop photos to the site's 4:5 frame, title, subtitle, category, add, delete, reorder), pick one of 6 font combinations and 3 color palettes, and change the recovery email or password.
 
 Backed by Supabase (free tier). One-time setup:
 1. Create a Supabase project.

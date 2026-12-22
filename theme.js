@@ -63,7 +63,7 @@
   }
   async function loadSettings() {
     if (!ready) return null;
-    try { const rows = await rest("settings?select=font,palette&id=eq.1"); return rows[0] || null; } catch (e) { return null; }
+    try { const rows = await rest("settings?select=*&id=eq.1"); return rows[0] || null; } catch (e) { return null; }
   }
   // Dishes from Supabase, or null to use the page's built-in list.
   async function loadDishes() {

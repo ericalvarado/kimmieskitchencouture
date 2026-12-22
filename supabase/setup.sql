@@ -116,3 +116,10 @@ grant select on public.dishes, public.settings to anon, authenticated;
 grant insert, update, delete on public.dishes, public.settings to authenticated;
 grant select on public.admins to authenticated;
 grant execute on function public.is_admin() to anon, authenticated;
+
+-- 7. Category list and order (edited on the admin's Categories tab)
+alter table public.settings add column if not exists categories jsonb;
+update public.settings
+set categories = '["Comfort Classics","Mains","Seafood","Pizza & Pasta","Gatherings","Sides","Desserts"]'::jsonb
+where id = 1 and categories is null;
+update public.dishes set category = 'Gatherings' where category = 'Brunch & Party';

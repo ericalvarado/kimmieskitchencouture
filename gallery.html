@@ -215,7 +215,7 @@ let DISHES = [
  ["holiday-cookie-gift-bundle","Holiday Cookie Gift Bundle","Desserts","Wrapped with rosemary and ribbon"]
 ].map(([file,name,cat,note])=>({name,cat,note,img:`images/dishes/${file}.webp`,thumb:`images/dishes/thumbs/${file}.webp`}));
 
-const BASE_CATS=["Comfort Classics","Mains","Seafood","Pizza & Pasta","Gatherings","Sides","Desserts"];
+let BASE_CATS=["Comfort Classics","Mains","Seafood","Pizza & Pasta","Gatherings","Sides","Desserts"];
 let CATS=["All",...BASE_CATS];
 const setCats=()=>{CATS=["All",...BASE_CATS,...[...new Set(DISHES.map(d=>d.cat))].filter(c=>!BASE_CATS.includes(c))]};
 const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -267,7 +267,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#grid',DISHES.map(d=>({Dis
 
 setCat(CATS.find(c=>'#'+slug(c)===location.hash)||'All',false);
 // Live list from the admin (Supabase); the built-in list above shows until it arrives or if it can't load.
-window.KKC&&KKC.loadDishes().then(rows=>{if(!rows)return;DISHES=rows.map(r=>({name:r.name,cat:r.category,note:r.note||'',img:r.image,thumb:r.thumb||r.image}));setCats();stats();setCat(CATS.find(c=>'#'+slug(c)===location.hash)||cat,false)});
+window.KKC&&Promise.all([KKC.loadDishes(),KKC.loadSettings()]).then(([rows,st])=>{if(st&&Array.isArray(st.categories)&&st.categories.length){BASE_CATS=st.categories.map(String)}if(!rows){setCats();chips();return}DISHES=rows.map(r=>({name:r.name,cat:r.category,note:r.note||'',img:r.image,thumb:r.thumb||r.image}));setCats();stats();setCat(CATS.find(c=>'#'+slug(c)===location.hash)||cat,false)});
 }
 </script>
 </body>

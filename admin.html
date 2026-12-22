@@ -50,6 +50,7 @@ a{color:var(--terra)}
     <a class="brand" href="index.html">Kimmie's Kitchen <i>Couture</i><small>Admin</small></a>
     <nav id="tabs" hidden aria-label="Admin sections">
       <button type="button" data-tab="dishes" aria-selected="true">Dishes</button>
+      <button type="button" data-tab="cats" aria-selected="false">Categories</button>
       <button type="button" data-tab="look" aria-selected="false">Look &amp; feel</button>
       <button type="button" data-tab="account" aria-selected="false">Account</button>
       <a href="gallery.html" target="_blank" rel="noopener">View site ↗</a>
@@ -139,6 +140,29 @@ main.app{padding-block:28px 64px}
     </div>
     <p style="margin:-8px 0 18px;color:var(--soft)">Every photo is shown in the same arched 4:5 frame on the site. Use <strong>Edit</strong> to replace, rotate or reframe a photo. The arrows set the order; the first six appear on the homepage.</p>
     <div class="grid" id="grid"></div>
+  </section>
+
+<style>
+.cl{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.ci{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.ci .in{flex:1 1 220px;width:auto}
+.ci .n{font-size:14px;color:var(--soft);min-width:70px}
+.ci .mv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%;padding:10px;border-radius:12px;background:var(--badbg);color:var(--bad)}
+.ci .mv select{width:auto}
+.addc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;max-width:760px}
+.addc .in{flex:1 1 240px;width:auto}
+</style>
+  <section id="t-cats" hidden>
+    <div class="bar"><h1>Categories</h1></div>
+    <p style="margin:-8px 0 18px;color:var(--soft);max-width:60em">These are the filter buttons on the dish gallery, in this order. Renaming a category updates every dish in it. Deleting one moves its dishes to a category you pick.</p>
+    <div id="catSetup" class="msg bad" hidden style="margin-bottom:16px;max-width:760px"></div>
+    <div class="cl" id="catList"></div>
+    <form class="addc" id="catAdd">
+      <label style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" for="newCat">New category</label>
+      <input class="in" id="newCat" maxlength="40" placeholder="New category name, e.g. Soups">
+      <button class="btn" type="submit">+ Add category</button>
+    </form>
+    <div id="catMsg" aria-live="polite" style="margin-top:14px;max-width:760px"></div>
   </section>
 
 <style>
@@ -286,7 +310,7 @@ async function enter(session){
   const {data:isAdmin,error}=await sb.rpc('is_admin');
   if(error||!isAdmin){ await sb.auth.signOut(); show('v-login'); say('loginMsg','bad','This account is not set up as an admin.'); return; }
   $('curEmail').textContent=session.user.email;
-  show('v-app'); await loadDishes(); await loadLook(); renderAll();
+  show('v-app'); await loadDishes(); await loadCats(); await loadLook(); renderAll();
 }
 $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault(); say('loginMsg','',null); $('loginBtn').disabled=true;
@@ -315,7 +339,7 @@ $('signout').addEventListener('click',async()=>{ if(sb) await sb.auth.signOut();
 $('tabs').addEventListener('click',e=>{
   const b=e.target.closest('button[data-tab]'); if(!b) return;
   $('tabs').querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
-  ['dishes','look','account'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.tab);
+  ['dishes','cats','look','account'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.tab);
 });
 
 // ---------- dishes ----------
@@ -328,9 +352,35 @@ async function loadDishes(){
   if(error){ alertMsg('Could not load dishes: '+error.message); return; }
   dishes=data;
 }
-const cats=()=>[...BASE_CATS,...[...new Set(dishes.map(d=>d.category))].filter(c=>!BASE_CATS.includes(c))];
+let catList=[...BASE_CATS], catsStored=false;
+const cats=()=>[...catList,...[...new Set(dishes.map(d=>d.category))].filter(c=>!catList.includes(c))];
+async function loadCats(){
+  const {data,error}=await sb.from('settings').select('*').eq('id',1).maybeSingle();
+  if(!error&&data&&Array.isArray(data.categories)){ catList=data.categories.map(String); catsStored=true; }
+  else { catsStored=!error&&data&&'categories' in data; }
+  $('catSetup').hidden=error||!data||'categories' in data;
+  $('catSetup').textContent='One-time step: run the latest supabase/setup.sql (or the short categories SQL) so category changes can be saved.';
+}
+async function saveCats(list){
+  if(DEMO){ catList=list; renderAll(); say('catMsg','ok','Preview mode: not saved.'); return true; }
+  const {error}=await sb.from('settings').update({categories:list,updated_at:new Date().toISOString()}).eq('id',1);
+  if(error){ say('catMsg','bad','Could not save categories: '+error.message); return false; }
+  catList=list; return true;
+}
+function renderCats(){
+  const all=cats();
+  $('catList').innerHTML=all.map((c,i)=>{const n=dishes.filter(d=>d.category===c).length;return `<div class="ci" data-i="${i}">
+    <label style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" for="cn${i}">Category name</label>
+    <input class="in" id="cn${i}" value="${esc(c)}" maxlength="40" data-orig="${esc(c)}">
+    <span class="n">${n} dish${n===1?'':'es'}</span>
+    <button type="button" class="ib" data-cup="${i}" aria-label="Move ${esc(c)} earlier" ${i===0?'disabled':''}>↑</button>
+    <button type="button" class="ib" data-cdown="${i}" aria-label="Move ${esc(c)} later" ${i===all.length-1?'disabled':''}>↓</button>
+    <button type="button" class="btn ghost" data-crename="${i}">Rename</button>
+    <button type="button" class="btn danger" data-cdel="${i}">Delete</button>
+  </div>`}).join('');
+}
 function alertMsg(t){ $('grid').innerHTML=`<div class="msg bad">${esc(t)}</div>`; }
-function renderAll(){ renderFilter(); renderGrid(); renderLooks(); }
+function renderAll(){ renderFilter(); renderGrid(); renderCats(); renderLooks(); }
 function renderFilter(){
   const cur=$('fc').value||'All';
   $('fc').innerHTML=['All',...cats()].map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
@@ -446,7 +496,8 @@ $('edForm').addEventListener('submit',async e=>{
       row.sort=(dishes.length?Math.max(...dishes.map(d=>d.sort)):0)+10;
       const {error}=await sb.from('dishes').insert(row); if(error) throw error;
     }
-    await loadDishes(); renderFilter(); renderGrid(); $('ed').close();
+    if(!catList.includes(category)) await saveCats([...cats().filter(c=>c!==category),category]);
+    await loadDishes(); renderAll(); $('ed').close();
   }catch(x){ say('edMsg','bad','Could not save: '+(x.message||x)); }
   finally{ $('saveDish').disabled=false; $('saveDish').textContent='Save'; }
 });
@@ -459,6 +510,53 @@ $('delYes').addEventListener('click',async()=>{
   if(error){ say('edMsg','bad','Could not delete: '+error.message); return; }
   const paths=[storagePath(d.image),storagePath(d.thumb)].filter(Boolean); if(paths.length) await sb.storage.from(BUCKET).remove(paths);
   await loadDishes(); renderFilter(); renderGrid(); $('ed').close();
+});
+
+// ---------- categories ----------
+$('catList').addEventListener('click',async e=>{
+  const b=e.target.closest('button'); if(!b) return; say('catMsg','',null);
+  const all=cats();
+  if(b.dataset.cup!=null||b.dataset.cdown!=null){
+    const i=+(b.dataset.cup??b.dataset.cdown), j=b.dataset.cup!=null?i-1:i+1; if(j<0||j>=all.length) return;
+    const list=[...all]; [list[i],list[j]]=[list[j],list[i]];
+    if(await saveCats(list)){ renderAll(); say('catMsg','ok','Order saved.'); } return;
+  }
+  if(b.dataset.crename!=null){
+    const i=+b.dataset.crename, old=all[i], nu=$('cn'+i).value.trim();
+    if(!nu){ say('catMsg','bad','A category needs a name.'); return; }
+    if(nu===old){ say('catMsg','ok','No change.'); return; }
+    if(all.includes(nu)){ say('catMsg','bad',`"${nu}" already exists. Delete "${old}" and move its dishes there instead.`); return; }
+    if(!DEMO){ const {error}=await sb.from('dishes').update({category:nu,updated_at:new Date().toISOString()}).eq('category',old);
+      if(error){ say('catMsg','bad','Could not rename dishes: '+error.message); return; } }
+    dishes.forEach(d=>{ if(d.category===old) d.category=nu; });
+    const list=all.map(c=>c===old?nu:c);
+    if(await saveCats(list)){ if(!DEMO) await loadDishes(); renderAll(); say('catMsg','ok',`Renamed "${old}" to "${nu}".`); } return;
+  }
+  if(b.dataset.cdel!=null){
+    const i=+b.dataset.cdel, c=all[i], n=dishes.filter(d=>d.category===c).length, row=b.closest('.ci');
+    if(row.querySelector('.mv')) return;
+    const others=all.filter(x=>x!==c);
+    const box=document.createElement('div'); box.className='mv';
+    box.innerHTML=n?`<span>Move its ${n} dish${n===1?'':'es'} to</span><select class="in">${others.map(o=>`<option>${esc(o)}</option>`).join('')}</select><button type="button" class="btn danger">Move and delete</button><button type="button" class="btn ghost">Cancel</button>`
+      :`<span>Delete "${esc(c)}"?</span><button type="button" class="btn danger">Delete</button><button type="button" class="btn ghost">Cancel</button>`;
+    row.append(box);
+    const [yes,no]=box.querySelectorAll('button');
+    no.addEventListener('click',()=>box.remove());
+    yes.addEventListener('click',async()=>{
+      if(n&&!others.length){ say('catMsg','bad','Add another category first so these dishes have somewhere to go.'); return; }
+      const to=n?box.querySelector('select').value:null;
+      if(n&&!DEMO){ const {error}=await sb.from('dishes').update({category:to,updated_at:new Date().toISOString()}).eq('category',c);
+        if(error){ say('catMsg','bad','Could not move dishes: '+error.message); return; } }
+      if(n) dishes.forEach(d=>{ if(d.category===c) d.category=to; });
+      if(await saveCats(others)){ if(!DEMO) await loadDishes(); renderAll(); say('catMsg','ok',n?`Moved ${n} dish${n===1?'':'es'} to "${to}" and deleted "${c}".`:`Deleted "${c}".`); }
+    });
+  }
+});
+$('catAdd').addEventListener('submit',async e=>{
+  e.preventDefault(); const nu=$('newCat').value.trim(); say('catMsg','',null);
+  if(!nu) return;
+  if(cats().includes(nu)){ say('catMsg','bad',`"${nu}" already exists.`); return; }
+  if(await saveCats([...cats(),nu])){ $('newCat').value=''; renderAll(); say('catMsg','ok',`Added "${nu}". Pick it from the Category list when editing a dish.`); }
 });
 
 // ---------- look & feel ----------

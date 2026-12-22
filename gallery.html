@@ -176,7 +176,7 @@ let DISHES = [
  ["strawberry-white-chocolate-cheesecake","Strawberry & White Chocolate Cheesecake","Desserts","Chocolate-dipped berries on top"],
  ["rosemary-lamb-chops","Rosemary Lamb Chops","Mains","Pan-basted with garlic and rosemary"],
  ["sunday-roast-plate","Sunday Roast Plate","Comfort Classics","Roast beef, glazed carrots, green beans, mash"],
- ["tomato-quiche","Tomato & Herb Quiche","Brunch & Party","Baked in pairs for a crowd"],
+ ["tomato-quiche","Tomato & Herb Quiche","Gatherings","Baked in pairs for a crowd"],
  ["black-forest-cherry-torte","Black Forest Cherry Torte","Desserts","Dark chocolate and cherries"],
  ["margherita-pizza","Margherita Pizza","Pizza & Pasta","Fresh mozzarella, basil, homemade dough"],
  ["stuffed-artichokes","Stuffed Artichokes","Comfort Classics","Herbed breadcrumb stuffing and Parmesan"],
@@ -194,7 +194,7 @@ let DISHES = [
  ["chocolate-cupcakes","Chocolate Cupcakes","Desserts","White chocolate shards, cookie crumble"],
  ["grandma-pizza-ricotta-pesto","Grandma Pizza with Ricotta & Pesto","Pizza & Pasta","Sheet-pan crust, dollops of ricotta"],
  ["shrimp-ceviche","Shrimp Ceviche","Seafood","Tomato, onion, cilantro, lime"],
- ["fiesta-layer-dip","Fiesta Layer Dip","Brunch & Party","Party tray with jalapeño and olives"],
+ ["fiesta-layer-dip","Fiesta Layer Dip","Gatherings","Party tray with jalapeño and olives"],
  ["eggplant-parmesan-stacks","Eggplant Parmesan Stacks","Mains","Fresh mozzarella and basil"],
  ["pan-roasted-chicken-thighs","Pan-Roasted Chicken Thighs","Mains","Golden, crisp skin"],
  ["baked-cod-lemon","Baked Cod with Lemon & Zucchini","Seafood","Light, buttery and bright"],
@@ -202,7 +202,7 @@ let DISHES = [
  ["chocolate-almond-cake","Chocolate Almond Cake","Desserts","Toasted almonds and cherries"],
  ["garlic-green-beans","Garlic Green Beans","Sides","Simple, crisp-tender"],
  ["bacon-topped-cabbage-bake","Bacon-Topped Cabbage Bake","Comfort Classics","Layered in tomato sauce"],
- ["sesame-party-sliders","Sesame Party Sliders","Brunch & Party","Baked pull-apart sandwiches"],
+ ["sesame-party-sliders","Sesame Party Sliders","Gatherings","Baked pull-apart sandwiches"],
  ["herbed-meatballs","Herbed Meatballs","Mains","Pan-browned, made by the dozen"],
  ["baby-back-ribs","Baby Back Ribs","Mains","Glazed and oven-roasted until tender"],
  ["bruschetta-chicken","Bruschetta Chicken","Mains","Fresh tomato topping"],
@@ -215,7 +215,7 @@ let DISHES = [
  ["holiday-cookie-gift-bundle","Holiday Cookie Gift Bundle","Desserts","Wrapped with rosemary and ribbon"]
 ].map(([file,name,cat,note])=>({name,cat,note,img:`images/dishes/${file}.webp`,thumb:`images/dishes/thumbs/${file}.webp`}));
 
-const BASE_CATS=["Comfort Classics","Mains","Seafood","Pizza & Pasta","Brunch & Party","Sides","Desserts"];
+const BASE_CATS=["Comfort Classics","Mains","Seafood","Pizza & Pasta","Gatherings","Sides","Desserts"];
 let CATS=["All",...BASE_CATS];
 const setCats=()=>{CATS=["All",...BASE_CATS,...[...new Set(DISHES.map(d=>d.cat))].filter(c=>!BASE_CATS.includes(c))]};
 const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');

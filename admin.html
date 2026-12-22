@@ -263,7 +263,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const say=(id,kind,text)=>{const el=$(id);el.innerHTML='';if(text){const d=document.createElement('div');d.className='msg '+kind;d.textContent=text;el.append(d)}};
 const views=['v-setup','v-login','v-reset','v-app'];
 const show=v=>{views.forEach(x=>$(x).hidden=x!==v);$('tabs').hidden=v!=='v-app'};
-const BASE_CATS=["Comfort Classics","Mains","Seafood","Pizza & Pasta","Brunch & Party","Sides","Desserts"];
+const BASE_CATS=["Comfort Classics","Mains","Seafood","Pizza & Pasta","Gatherings","Sides","Desserts"];
 const BUCKET='dish-photos', OUT_W=1200, OUT_H=1500, TH_W=480, TH_H=600;
 const cfg=window.KKC_CONFIG||{};
 const DEMO=!KKC.ready && location.hash==='#demo';
